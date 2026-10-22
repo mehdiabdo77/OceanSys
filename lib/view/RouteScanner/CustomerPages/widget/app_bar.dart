@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:ocean_sys/constans/my_color.dart';
+import 'package:ocean_sys/view/RouteScanner/CustomerPages/select_location_page.dart';
 import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_event.dart';
@@ -38,7 +40,7 @@ AppBar customAppBar(BuildContext context, int? index) {
         color: SolidColors.accentColor,
       ),
       IconButton(
-        onPressed: () {
+        onPressed: () async {
           final customerInfoBloc = context.read<CustomerInfoBloc>();
           final locationSyncBloc = context.read<LocationSyncBloc>();
           if (customerInfoBloc.state is CustomerInfoLoaded &&
@@ -49,9 +51,46 @@ AppBar customAppBar(BuildContext context, int? index) {
                       .length) {
             final customer =
                 (customerInfoBloc.state as CustomerInfoLoaded).customers[index];
-            locationSyncBloc.add(
-              ChangeLocation(customer.customerCode.toString()),
+
+            // موقعیت شروع: موقعیت فعلی گوشی، و در نبود آن موقعیت ثبت‌شده مشتری
+            final locationState = locationSyncBloc.state;
+            final gpsLat = locationState.lat;
+            final gpsLong = locationState.long;
+            final hasGps = gpsLat != 0.0 && gpsLong != 0.0;
+
+            final customerLat = double.tryParse(customer.latitude.toString());
+            final customerLong = double.tryParse(customer.longitude.toString());
+            final hasCustomerLocation =
+                customerLat != null &&
+                customerLong != null &&
+                customerLat != 0.0 &&
+                customerLong != 0.0;
+
+            final initialPosition = hasGps
+                ? LatLng(gpsLat, gpsLong)
+                : hasCustomerLocation
+                ? LatLng(customerLat, customerLong)
+                : const LatLng(35.6892, 51.3890);
+
+            final selected = await Navigator.push<LatLng>(
+              context,
+              MaterialPageRoute(
+                builder: (context) => SelectLocationPage(
+                  customerName: customer.customerBoard.toString(),
+                  initialPosition: initialPosition,
+                ),
+              ),
             );
+
+            if (selected != null) {
+              locationSyncBloc.add(
+                ChangeLocation(
+                  customer.customerCode.toString(),
+                  lat: selected.latitude,
+                  long: selected.longitude,
+                ),
+              );
+            }
           }
         },
         icon: const Icon(Icons.location_on_outlined, size: 28),

@@ -7,8 +7,6 @@ import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync
 import 'package:ocean_sys/data/repository/location_repository.dart';
 import 'package:ocean_sys/model/point_model.dart';
 
-
-
 class LocationSyncBloc extends Bloc<LocationSyncEvent, LocationSyncState> {
   final LocationRepository repository;
 
@@ -20,6 +18,7 @@ class LocationSyncBloc extends Bloc<LocationSyncEvent, LocationSyncState> {
     on<StartFastUpdates>(_onStartFastUpdates);
     on<StopFastUpdates>(_onStopFastUpdates);
     on<ChangeLocation>(_onChangeLocation);
+    on<RequestCurrentLocation>(_onRequestCurrentLocation);
     on<SendUserLocation>(_onSendUserLocation);
   }
 
@@ -31,9 +30,10 @@ class LocationSyncBloc extends Bloc<LocationSyncEvent, LocationSyncState> {
     if (!event.enabled) {
       print("Location sync disabled");
       return;
-    };
+    }
+    ;
 
-    _syncTimer = Timer.periodic(const Duration(seconds: 20), (_) async {
+    _syncTimer = Timer.periodic(const Duration(minutes: 10), (_) async {
       final position = await _getCurrentPosition();
       if (position != null && !emit.isDone) {
         emit(state.copyWith(lat: position.latitude, long: position.longitude));
@@ -97,8 +97,26 @@ class LocationSyncBloc extends Bloc<LocationSyncEvent, LocationSyncState> {
     ChangeLocation event,
     Emitter<LocationSyncState> emit,
   ) async {
-    await _updateCurrentLocation(emit);
+    var lat = event.lat;
+    var long = event.long;
+
+    // اگر مختصات دستی داده نشده باشد، موقعیت فعلی گوشی خوانده می‌شود
+    if (lat == null || long == null || (lat == 0.0 && long == 0.0)) {
+      final position = await _getCurrentPosition();
+      if (position == null) return;
+      lat = position.latitude;
+      long = position.longitude;
+    }
+
+    emit(state.copyWith(lat: lat, long: long));
     await _sendUserLocation(emit, event.customerCode);
+  }
+
+  Future<void> _onRequestCurrentLocation(
+    RequestCurrentLocation event,
+    Emitter<LocationSyncState> emit,
+  ) async {
+    await _updateCurrentLocation(emit);
   }
 
   Future<void> _onSendUserLocation(

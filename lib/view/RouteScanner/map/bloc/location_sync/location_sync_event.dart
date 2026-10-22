@@ -19,8 +19,16 @@ class StopFastUpdates extends LocationSyncEvent {}
 
 class ChangeLocation extends LocationSyncEvent {
   final String customerCode;
-  ChangeLocation(this.customerCode);
+
+  /// اگر مقداردهی شود، به‌جای موقعیت فعلی گوشی همین مختصات ارسال می‌شود
+  /// (برای زمانی که کاربر موقعیت را دستی روی نقشه اصلاح می‌کند).
+  final double? lat;
+  final double? long;
+
+  ChangeLocation(this.customerCode, {this.lat, this.long});
 }
+
+class RequestCurrentLocation extends LocationSyncEvent {}
 
 class SendUserLocation extends LocationSyncEvent {
   final String? customerCode;
