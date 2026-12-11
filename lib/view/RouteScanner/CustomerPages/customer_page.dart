@@ -12,6 +12,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/app_bar.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/crm_dialog_description.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/customer_info.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/detect_product_category_intent.dart';
+import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/questionnaire_dialog.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/send_disactive.dart';
 
 class CustomerPage extends StatefulWidget {
@@ -94,7 +95,7 @@ class _CustomerPageState extends State<CustomerPage> {
                       color: SolidColors.secondaryColor,
                       onTap: () {
                         if (widget.index != null) {
-                          sendDisActive(context, widget.index!);
+                          sendDisActive(context, customer);
                         }
                       },
                     ),
@@ -125,7 +126,7 @@ class _CustomerPageState extends State<CustomerPage> {
                       color: Colors.orange,
                       onTap: () {
                         if (widget.index != null) {
-                          crmDialogDescription(context, widget.index!);
+                          crmDialogDescription(context, customer);
                         }
                       },
                     ),
@@ -135,9 +136,15 @@ class _CustomerPageState extends State<CustomerPage> {
                       color: SolidColors.accentColor,
                       onTap: () {
                         if (widget.index != null) {
-                          detectProductCategoryIntent(context, widget.index!);
+                          detectProductCategoryIntent(context, customer);
                         }
                       },
+                    ),
+                    buildActionButton(
+                      icon: Icons.assignment_outlined,
+                      label: 'پرسش‌نامه',
+                      color: SolidColors.primaryColor,
+                      onTap: () => showQuestionnaireDialog(context, customer),
                     ),
                   ],
                 ),

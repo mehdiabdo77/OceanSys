@@ -29,7 +29,10 @@ AppBar customAppBar(BuildContext context, int? index) {
             final customer =
                 (customerInfoBloc.state as CustomerInfoLoaded).customers[index];
             customerEditBloc.add(
-              TaskComplete(customer.customerCode.toString()),
+              TaskComplete(
+                customer.customerCode.toString(),
+                visitGroupId: customer.visitGroupId,
+              ),
             );
             if (context.mounted) {
               customerInfoBloc.add(CustomerInfoFetchData());

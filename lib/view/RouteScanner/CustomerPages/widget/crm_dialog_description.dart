@@ -3,14 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/text_style.dart';
+import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_event.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_state.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
-import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_state.dart';
 
-void crmDialogDescription(BuildContext context, int index) {
+void crmDialogDescription(BuildContext context, CustomerInfoModel customer) {
   showDialog(
     context: context,
     builder: (dialogContext) {
@@ -86,29 +86,19 @@ void crmDialogDescription(BuildContext context, int index) {
             child: ElevatedButton(
               onPressed: () async {
                 Navigator.of(dialogContext).pop();
-                final customerInfoBloc = context.read<CustomerInfoBloc>();
-                if (customerInfoBloc.state is CustomerInfoLoaded) {
-                  final customer =
-                      (customerInfoBloc.state as CustomerInfoLoaded)
-                          .customers[index];
-                  context.read<CustomerEditBloc>().add(
-                    SendCRMCustomerDescription(
-                      customer.customerCode,
-                      context
-                          .read<CustomerEditBloc>()
-                          .crmCustomerDescription
-                          .text,
-                      context.read<CustomerEditBloc>().state.isCustomerVisit,
-                      context.read<CustomerEditBloc>().state.isOwnerInShop,
-                      context.read<CustomerEditBloc>().state.isCooperation,
-                    ),
-                  );
-                  if (context.mounted) {
-                    context.read<CustomerInfoBloc>().add(
-                      CustomerInfoFetchData(),
-                    );
-                  }
-                }
+                if (!context.mounted) return;
+                final bloc = context.read<CustomerEditBloc>();
+                bloc.add(
+                  SendCRMCustomerDescription(
+                    customer.customerCode,
+                    bloc.crmCustomerDescription.text,
+                    bloc.state.isCustomerVisit,
+                    bloc.state.isOwnerInShop,
+                    bloc.state.isCooperation,
+                    visitGroupId: customer.visitGroupId,
+                  ),
+                );
+                context.read<CustomerInfoBloc>().add(CustomerInfoFetchData());
               },
               style: MyDecorations.mainButtom,
               child: Text("ذخیره", style: MyTextStyle.bottomstyle),

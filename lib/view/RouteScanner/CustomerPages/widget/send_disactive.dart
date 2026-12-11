@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/text_style.dart';
+import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_event.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
-import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_state.dart';
 
-void sendDisActive(BuildContext context, int index) {
+void sendDisActive(BuildContext context, CustomerInfoModel customer) {
   String? selectedReason;
   const List<String> reasons = [
     'عدم همکاری مشتری',
@@ -98,30 +98,16 @@ void sendDisActive(BuildContext context, int index) {
                     }
                     if (context.mounted) {
                       Navigator.of(dialogContext).pop();
-                      final customerInfoBloc = context.read<CustomerInfoBloc>();
-                      if (customerInfoBloc.state is CustomerInfoLoaded) {
-                        final customer =
-                            (customerInfoBloc.state as CustomerInfoLoaded)
-                                .customers[index];
-                        context.read<CustomerEditBloc>().add(
-                          SendDisActiveDescription(
-                            customer.customerCode,
-                            context
-                                .read<CustomerEditBloc>()
-                                .state
-                                .selectedDisActive,
-                            context
-                                .read<CustomerEditBloc>()
-                                .disActiveDescription
-                                .text,
-                          ),
-                        );
-                        if (context.mounted) {
-                          context.read<CustomerInfoBloc>().add(
-                            CustomerInfoFetchData(),
-                          );
-                        }
-                      }
+                      final bloc = context.read<CustomerEditBloc>();
+                      bloc.add(
+                        SendDisActiveDescription(
+                          customer.customerCode,
+                          bloc.state.selectedDisActive,
+                          bloc.disActiveDescription.text,
+                          visitGroupId: customer.visitGroupId,
+                        ),
+                      );
+                      context.read<CustomerInfoBloc>().add(CustomerInfoFetchData());
                     }
                   },
                   style: MyDecorations.mainButtom,

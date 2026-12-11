@@ -19,6 +19,8 @@ class ApiUrlConstant {
   static String productCategory = "${baseUrl}ProductCategory";
   static String crmCustomerDescription = "${baseUrl}CRMCustomerDescription";
   static String editCoustomerInfo = "${baseUrl}editcoustomerinfo";
+  static String questionnaire = "${baseUrl}questionnaire";
+  static String questionnaireOptions = "${baseUrl}questionnaire/options";
   static String latAndLong = "${baseUrl}point";
   static String taskComplete = "${baseUrl}task_complete";
   static String setRoute = "${baseUrl}set_rout";

@@ -82,6 +82,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
       event.customerCode,
       event.selectedDisActive,
       event.description,
+      visitGroupId: event.visitGroupId,
     );
   }
 
@@ -89,7 +90,10 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     TaskComplete event,
     Emitter<CustomerEditState> emit,
   ) async {
-    await repository.taskComplete(event.customerCode);
+    await repository.taskComplete(
+      event.customerCode,
+      visitGroupId: event.visitGroupId,
+    );
   }
 
   Future<void> _onSendCRMCustomerDescription(
@@ -102,6 +106,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
       event.isCustomerVisit,
       event.isOwnerInShop,
       event.isCooperation,
+      visitGroupId: event.visitGroupId,
     );
   }
 
@@ -112,6 +117,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     await repository.sendProductCategoryCustomer(
       event.customerCode,
       event.selectedProducts,
+      visitGroupId: event.visitGroupId,
     );
   }
 
@@ -121,6 +127,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
   ) async {
     await repository.sendEditCustomer(
       customerCode: event.customerCode,
+      visitGroupId: event.visitGroupId,
       nationalCode: event.nationalCode,
       roleCode: event.roleCode,
       postalCode: event.postalCode,

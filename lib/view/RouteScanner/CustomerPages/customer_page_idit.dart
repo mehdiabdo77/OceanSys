@@ -196,6 +196,7 @@ class _CustomerPageIditState extends State<CustomerPageIdit> {
                           context.read<CustomerEditBloc>().add(
                             SendEditCustomer(
                               customerCode: customer.customerCode,
+                              visitGroupId: customer.visitGroupId,
                               nationalCode: context
                                   .read<CustomerEditBloc>()
                                   .nationalCode

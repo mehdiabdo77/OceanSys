@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Response;
 import 'package:get_storage/get_storage.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
@@ -10,6 +10,7 @@ import 'package:ocean_sys/model/RouteScannerModel/CRM_customer_description.dart'
 import 'package:ocean_sys/model/RouteScannerModel/customer_edit_model.dart';
 import 'package:ocean_sys/model/RouteScannerModel/disactive_customer_request.dart';
 import 'package:ocean_sys/model/RouteScannerModel/product_category_customer.dart';
+import 'package:ocean_sys/model/RouteScannerModel/questionnaire_model.dart';
 import 'package:ocean_sys/model/RouteScannerModel/task_complete.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
@@ -19,19 +20,31 @@ class CustomerRepository {
   Future<int?> sendDisActiveDescription(
     dynamic customerCode,
     String reason,
-    String description,
-  ) async {
+    String description, {
+    required String? visitGroupId,
+  }) async {
     final payload = DisactiveCustomerRequest(
       customerCode: customerCode.toString(),
       reason: reason,
       description: description,
     );
-    return _postWithAuth(ApiUrlConstant.disactiveCode, payload.toJson());
+    return _postForVisit(
+      ApiUrlConstant.disactiveCode,
+      payload.toJson(),
+      visitGroupId,
+    );
   }
 
-  Future<int?> taskComplete(var customerCode) async {
+  Future<int?> taskComplete(
+    var customerCode, {
+    required String? visitGroupId,
+  }) async {
     final payload = TaskComplete(customerCode: customerCode.toString());
-    return _postWithAuth(ApiUrlConstant.taskComplete, payload.toJson());
+    return _postForVisit(
+      ApiUrlConstant.taskComplete,
+      payload.toJson(),
+      visitGroupId,
+    );
   }
 
   Future<int?> sendCRMCustomerDescription(
@@ -39,8 +52,9 @@ class CustomerRepository {
     String description,
     bool customerVisit,
     bool ownerInShop,
-    bool cooperation,
-  ) async {
+    bool cooperation, {
+    required String? visitGroupId,
+  }) async {
     final payload = CRMCustomerDescriptionRequest(
       customerCode: customerCode.toString(),
       description: description,
@@ -48,25 +62,32 @@ class CustomerRepository {
       ownerInShop: ownerInShop,
       cooperation: cooperation,
     );
-    return _postWithAuth(
+    return _postForVisit(
       ApiUrlConstant.crmCustomerDescription,
       payload.toJson(),
+      visitGroupId,
     );
   }
 
   Future<int?> sendProductCategoryCustomer(
     var customerCode,
-    List<String> selectedProducts,
-  ) async {
+    List<String> selectedProducts, {
+    required String? visitGroupId,
+  }) async {
     final payload = ProductCategoryCustomer(
       customerCode: customerCode.toString(),
       sku: selectedProducts,
     );
-    return _postWithAuth(ApiUrlConstant.productCategory, payload.toJson());
+    return _postForVisit(
+      ApiUrlConstant.productCategory,
+      payload.toJson(),
+      visitGroupId,
+    );
   }
 
   Future<int?> sendEditCustomer({
     required dynamic customerCode,
+    required String? visitGroupId,
     String? nationalCode,
     int? roleCode,
     String? postalCode,
@@ -91,7 +112,51 @@ class CustomerRepository {
       phoneNumber: phoneNumber,
       storeArea: storeArea,
     );
-    return _postWithAuth(ApiUrlConstant.editCoustomerInfo, payload.toJson());
+    return _postForVisit(
+      ApiUrlConstant.editCoustomerInfo,
+      payload.toJson(),
+      visitGroupId,
+    );
+  }
+
+  Future<QuestionnaireOptions> getQuestionnaireOptions() async {
+    final token = storage.read(StorageKey.token);
+    final Response<dynamic> response = await DioService().getMetode(
+      ApiUrlConstant.questionnaireOptions,
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+    );
+    if (response.statusCode != 200) {
+      throw StateError('Could not load questionnaire options');
+    }
+    return QuestionnaireOptions.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  Future<int?> sendQuestionnaire(QuestionnaireRequest payload) async {
+    final token = storage.read(StorageKey.token);
+    final Response<dynamic> response = await DioService().postJson(
+      payload.toJson(),
+      ApiUrlConstant.questionnaire,
+      options: Options(
+        headers: {'Authorization': 'Bearer $token'},
+        contentType: Headers.jsonContentType,
+      ),
+    );
+    return response.statusCode;
+  }
+
+  Future<int?> _postForVisit(
+    String url,
+    Map<String, dynamic> payload,
+    String? visitGroupId,
+  ) async {
+    if (visitGroupId == null) {
+      Get.snackbar(
+        'خطا',
+        'گروه بازدید مشخص نیست. فهرست مشتریان را دوباره دریافت کنید.',
+      );
+      return null;
+    }
+    return _postWithAuth(url, {...payload, 'VisitGroupID': visitGroupId});
   }
 
   Future<int?> _postWithAuth(String url, Map<String, dynamic> map) async {
@@ -123,8 +188,11 @@ class CustomerRepository {
       case 200:
         Get.snackbar("موفقیت", "اطلاعات با موفقیت ارسال شد");
         return response.statusCode;
-      case 400:
+      case 409:
         Get.snackbar("خطا", "مشتری قبلا غیر فعال شده است");
+        return response.statusCode;
+      case 404:
+        Get.snackbar("خطا", "بازدید این مشتری در گروه انتخاب‌شده پیدا نشد");
         return response.statusCode;
       case 0:
       case 1:

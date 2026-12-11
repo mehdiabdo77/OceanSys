@@ -17,6 +17,7 @@ class CustomerInfoModel {
   dynamic datavisit; // str
   int? visited; // int
   dynamic edit; // int
+  String? visitGroupId;
 
   CustomerInfoModel();
 
@@ -46,6 +47,8 @@ class CustomerInfoModel {
       }
     }
     edit = element["edit"];
+    final group = element['VisitGroupID'];
+    visitGroupId = group is String && group.isNotEmpty ? group : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -68,6 +71,7 @@ class CustomerInfoModel {
       'datavisit': datavisit,
       'isvusit': visited,
       'edit': edit,
+      'VisitGroupID': visitGroupId,
     };
   }
 }

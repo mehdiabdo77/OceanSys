@@ -3,14 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/text_style.dart';
+import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_event.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_state.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
-import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_state.dart';
 
-void detectProductCategoryIntent(BuildContext context, int index) {
+void detectProductCategoryIntent(BuildContext context, CustomerInfoModel customer) {
   const List<String> products = [
     'انرژی زا',
     'کلاسنو',
@@ -110,23 +110,16 @@ void detectProductCategoryIntent(BuildContext context, int index) {
                     .state
                     .selectedProducts
                     .isNotEmpty) {
-                  final customerInfoBloc = context.read<CustomerInfoBloc>();
-                  if (customerInfoBloc.state is CustomerInfoLoaded) {
-                    final customer =
-                        (customerInfoBloc.state as CustomerInfoLoaded)
-                            .customers[index];
-                    context.read<CustomerEditBloc>().add(
-                      SendProductCategoryCustomer(
-                        customer.customerCode,
-                        context.read<CustomerEditBloc>().state.selectedProducts,
-                      ),
-                    );
-                    if (context.mounted) {
-                      context.read<CustomerInfoBloc>().add(
-                        CustomerInfoFetchData(),
-                      );
-                    }
-                  }
+                  if (!context.mounted) return;
+                  final bloc = context.read<CustomerEditBloc>();
+                  bloc.add(
+                    SendProductCategoryCustomer(
+                      customer.customerCode,
+                      bloc.state.selectedProducts,
+                      visitGroupId: customer.visitGroupId,
+                    ),
+                  );
+                  context.read<CustomerInfoBloc>().add(CustomerInfoFetchData());
                 } else {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
