@@ -31,7 +31,6 @@ class LocationSyncBloc extends Bloc<LocationSyncEvent, LocationSyncState> {
       print("Location sync disabled");
       return;
     }
-    ;
 
     _syncTimer = Timer.periodic(const Duration(minutes: 10), (_) async {
       final position = await _getCurrentPosition();

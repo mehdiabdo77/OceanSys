@@ -21,6 +21,12 @@ class ApiUrlConstant {
   static String editCoustomerInfo = "${baseUrl}editcoustomerinfo";
   static String questionnaire = "${baseUrl}questionnaire";
   static String questionnaireOptions = "${baseUrl}questionnaire/options";
+  static String questionnaireWithPhotos = "${baseUrl}questionnaire/with-photos";
+  static String get scannerReportCustomers => "${baseUrl}scanner-report/customers";
+  static String scannerReportCustomer(int code) => "$scannerReportCustomers/$code";
+  static String scannerReportPhotos(int code) => "${scannerReportCustomer(code)}/photos";
+  static String scannerReportPhoto(int code, int photoId) =>
+      "${scannerReportPhotos(code)}/$photoId/content";
   static String latAndLong = "${baseUrl}point";
   static String taskComplete = "${baseUrl}task_complete";
   static String setRoute = "${baseUrl}set_rout";
@@ -30,5 +36,5 @@ class ApiUrlConstant {
   static String getAllRolesPermissions = "${baseUrl}get_all_roles_permissions";
 
   static String updateUserStatus(String username) =>
-      "${baseUrl}${username}/status";
+      "$baseUrl$username/status";
 }

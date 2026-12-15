@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DialogPersianCalendar extends StatefulWidget {
   final DateTime? initialDate;
@@ -91,7 +91,7 @@ class _DialogPersianCalendarState extends State<DialogPersianCalendar> {
     gy2 += ((days - 1) ~/ 365).toInt();
     if (days > 365) days = (days - 1) % 365;
     int gd = days + 1;
-    List<int> sal_a = [
+    List<int> salA = [
       0,
       31,
       ((gy2 % 4 == 0 && gy2 % 100 != 0) || (gy2 % 400 == 0)) ? 29 : 28,
@@ -108,7 +108,7 @@ class _DialogPersianCalendarState extends State<DialogPersianCalendar> {
     ];
     int gm;
     for (gm = 0; gm < 13; gm++) {
-      int v = sal_a[gm];
+      int v = salA[gm];
       if (gd <= v) break;
       gd -= v;
     }

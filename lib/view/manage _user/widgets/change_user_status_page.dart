@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:ocean_sys/constans/decrations.dart';
@@ -48,7 +48,7 @@ class _ChangeUserStatusViewState extends State<ChangeUserStatusView> {
             Get.snackbar(
               'موفق',
               state.message,
-              backgroundColor: Colors.green.withOpacity(0.8),
+              backgroundColor: Colors.green.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
             setState(() {
@@ -60,7 +60,7 @@ class _ChangeUserStatusViewState extends State<ChangeUserStatusView> {
             Get.snackbar(
               'خطا',
               state.message,
-              backgroundColor: Colors.red.withOpacity(0.8),
+              backgroundColor: Colors.red.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
           }

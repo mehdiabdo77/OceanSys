@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/decrations.dart';
@@ -85,7 +85,7 @@ class _CustomerListPageState extends State<CustomerListPage> {
                             width: 56,
                             height: 56,
                             decoration: BoxDecoration(
-                              color: statusColor.withOpacity(0.1),
+                              color: statusColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Icon(
@@ -143,8 +143,8 @@ class _CustomerListPageState extends State<CustomerListPage> {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: SolidColors.primaryColor.withOpacity(
-                                    0.1,
+                                  color: SolidColors.primaryColor.withValues(
+                                    alpha: 0.1,
                                   ),
                                   borderRadius: BorderRadius.circular(8),
                                 ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:ocean_sys/constans/decrations.dart';
@@ -9,7 +9,7 @@ import 'package:ocean_sys/data/repository/user_repository.dart';
 import 'package:ocean_sys/view/manage%20_user/bloc/add_user_bloc.dart';
 
 class AddUserPage extends StatelessWidget {
-  const AddUserPage({Key? key}) : super(key: key);
+  const AddUserPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class AddUserPage extends StatelessWidget {
 }
 
 class AddUserView extends StatefulWidget {
-  const AddUserView({Key? key}) : super(key: key);
+  const AddUserView({super.key});
 
   @override
   State<AddUserView> createState() => _AddUserViewState();
@@ -56,7 +56,7 @@ class _AddUserViewState extends State<AddUserView> {
         Get.snackbar(
           'خطا',
           'لطفاً یک نقش را انتخاب کنید',
-          backgroundColor: Colors.red.withOpacity(0.8),
+          backgroundColor: Colors.red.withValues(alpha: 0.8),
           colorText: Colors.white,
         );
         return;
@@ -97,7 +97,7 @@ class _AddUserViewState extends State<AddUserView> {
             Get.snackbar(
               'موفق',
               state.message,
-              backgroundColor: Colors.green.withOpacity(0.8),
+              backgroundColor: Colors.green.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
             // خالی کردن فرم بعد از موفقیت
@@ -113,7 +113,7 @@ class _AddUserViewState extends State<AddUserView> {
             Get.snackbar(
               'خطا',
               state.error,
-              backgroundColor: Colors.red.withOpacity(0.8),
+              backgroundColor: Colors.red.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
           }
@@ -214,7 +214,7 @@ class _AddUserViewState extends State<AddUserView> {
                         else if (state is RolesLoadedState ||
                             context.read<AddUserBloc>().rolesList.isNotEmpty)
                           DropdownButtonFormField<String>(
-                            value: _selectedRole,
+                            initialValue: _selectedRole,
                             style: MyTextStyle.textBlak12,
                             decoration: MyDecorations.inputDecoration.copyWith(
                               labelText: 'نقش (دسترسی)',
@@ -254,7 +254,7 @@ class _AddUserViewState extends State<AddUserView> {
                               style: MyTextStyle.checkboxFont,
                             ),
                             value: _isActive,
-                            activeColor: SolidColors.accentColor,
+                            activeThumbColor: SolidColors.accentColor,
                             onChanged: (val) {
                               setState(() {
                                 _isActive = val;

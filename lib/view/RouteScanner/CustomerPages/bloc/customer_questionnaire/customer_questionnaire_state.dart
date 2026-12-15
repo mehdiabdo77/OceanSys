@@ -12,10 +12,12 @@ class CustomerQuestionnaireState {
   final CustomerQuestionnaireStatus status;
   final QuestionnaireOptions? options;
   final String? submitError;
+  final int? uploadPercent;
 
   const CustomerQuestionnaireState(
     this.status, {
     this.options,
     this.submitError,
+    this.uploadPercent,
   });
 }

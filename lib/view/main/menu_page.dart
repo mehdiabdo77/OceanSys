@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/permission_constans.dart';
 import 'package:ocean_sys/constans/text_style.dart';
@@ -6,6 +6,8 @@ import 'package:ocean_sys/cubit/user/user_bloc.dart';
 import 'package:ocean_sys/cubit/user/user_state.dart';
 import 'package:ocean_sys/gen/assets.gen.dart';
 import 'package:ocean_sys/data/repository/customer_repository.dart';
+import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
+import 'package:ocean_sys/view/RouteScanner/CustomerPages/scanner_report_page.dart';
 import 'package:ocean_sys/view/manage%20_user/user_manager.dart';
 import 'package:ocean_sys/view/route_manager/route_manager.dart';
 import 'package:ocean_sys/view/widgets/menuWidget.dart';
@@ -112,6 +114,25 @@ class _MenuPageState extends State<MenuPage> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => const MainScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                  if (userBloc.checkPermission(
+                    PermissionConstans.scannerReportView,
+                    state.user,
+                  ))
+                    MenuItem(
+                      svgPath: Assets.icons.customerScan.path,
+                      title: 'گزارش اسکنر مسیر',
+                      subtitle: 'جست‌وجو و مشاهدهٔ مشتریان اسکن‌شده',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ScannerReportPage(
+                              repository: ScannerReportRepository(),
+                            ),
                           ),
                         );
                       },

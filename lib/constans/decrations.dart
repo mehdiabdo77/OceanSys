@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 
 class MyDecorations {
@@ -20,7 +20,7 @@ class MyDecorations {
     borderRadius: BorderRadius.circular(16),
     boxShadow: [
       BoxShadow(
-        color: Colors.grey.withOpacity(0.08),
+        color: Colors.grey.withValues(alpha: 0.08),
         spreadRadius: 1,
         blurRadius: 12,
         offset: const Offset(0, 4),

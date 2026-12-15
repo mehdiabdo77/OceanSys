@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
@@ -108,16 +108,16 @@ class _PermissionsPageState extends State<PermissionsPage>
             Get.snackbar(
               'موفق',
               state is UserStatusUpdated
-                  ? (state as UserStatusUpdated).message
+                  ? (state).message
                   : (state as UserRoleUpdated).message,
-              backgroundColor: Colors.green.withOpacity(0.8),
+              backgroundColor: Colors.green.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
           } else if (state is PermissionError) {
             Get.snackbar(
               'خطا',
               state.message,
-              backgroundColor: Colors.red.withOpacity(0.8),
+              backgroundColor: Colors.red.withValues(alpha: 0.8),
               colorText: Colors.white,
             );
           }

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart' as dio_service;
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'dart:io';
 
 class DioService {

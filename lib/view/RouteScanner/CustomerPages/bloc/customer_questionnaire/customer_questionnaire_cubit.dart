@@ -32,7 +32,7 @@ class CustomerQuestionnaireCubit extends Cubit<CustomerQuestionnaireState> {
     }
   }
 
-  Future<void> submit(QuestionnaireRequest request) async {
+  Future<void> submit(QuestionnaireRequest request, {List<String> photoPaths = const []}) async {
     if (state.status != CustomerQuestionnaireStatus.ready) return;
     final options = state.options;
     emit(
@@ -43,7 +43,20 @@ class CustomerQuestionnaireCubit extends Cubit<CustomerQuestionnaireState> {
     );
     int? statusCode;
     try {
-      statusCode = await repository.sendQuestionnaire(request);
+      statusCode = await repository.sendQuestionnaire(
+        request,
+        photoPaths: photoPaths,
+        onSendProgress: (sent, total) {
+          if (isClosed || state.status != CustomerQuestionnaireStatus.submitting || total <= 0) return;
+          final percent = ((sent * 100) ~/ total).clamp(0, 100).toInt();
+          if (state.uploadPercent == percent) return;
+          emit(CustomerQuestionnaireState(
+            CustomerQuestionnaireStatus.submitting,
+            options: options,
+            uploadPercent: percent,
+          ));
+        },
+      );
     } catch (_) {
       statusCode = null;
     }
@@ -60,6 +73,8 @@ class CustomerQuestionnaireCubit extends Cubit<CustomerQuestionnaireState> {
     final message = switch (statusCode) {
       401 || 403 => 'اجازهٔ ثبت پرسش‌نامه وجود ندارد. دوباره وارد شوید.',
       404 => 'بازدید این مشتری پیدا نشد. فهرست مشتریان را تازه‌سازی کنید.',
+      413 => 'حجم عکس‌ها از حد مجاز بیشتر است. عکس کوچک‌تری انتخاب کنید.',
+      422 when photoPaths.isNotEmpty => 'فرم یا یکی از عکس‌ها قابل ثبت نیست. فرمت و ابعاد عکس‌ها را بررسی کنید.',
       400 || 422 => 'اطلاعات فرم یا گزینه‌ها معتبر نیستند.',
       _ => 'ثبت پرسش‌نامه تأیید نشد. اتصال به سرور را بررسی کنید.',
     };

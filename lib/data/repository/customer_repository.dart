@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide Response;
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart' hide Response, FormData, MultipartFile;
 import 'package:get_storage/get_storage.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
@@ -35,10 +35,7 @@ class CustomerRepository {
     );
   }
 
-  Future<int?> taskComplete(
-    var customerCode, {
-    required String? visitGroupId,
-  }) async {
+  Future<int?> taskComplete(var customerCode, {required String? visitGroupId}) async {
     final payload = TaskComplete(customerCode: customerCode.toString());
     return _postForVisit(
       ApiUrlConstant.taskComplete,
@@ -131,17 +128,46 @@ class CustomerRepository {
     return QuestionnaireOptions.fromJson(response.data as Map<String, dynamic>);
   }
 
-  Future<int?> sendQuestionnaire(QuestionnaireRequest payload) async {
+  Future<int?> sendQuestionnaire(
+    QuestionnaireRequest payload, {
+    List<String> photoPaths = const [],
+    ProgressCallback? onSendProgress,
+  }) async {
     final token = storage.read(StorageKey.token);
-    final Response<dynamic> response = await DioService().postJson(
-      payload.toJson(),
-      ApiUrlConstant.questionnaire,
-      options: Options(
-        headers: {'Authorization': 'Bearer $token'},
-        contentType: Headers.jsonContentType,
-      ),
-    );
-    return response.statusCode;
+    final headers = {'Authorization': 'Bearer $token'};
+    final service = DioService();
+    if (photoPaths.isEmpty) {
+      final Response<dynamic> response = await service.postJson(
+        payload.toJson(),
+        ApiUrlConstant.questionnaire,
+        options: Options(headers: headers, contentType: Headers.jsonContentType),
+      );
+      return response.statusCode;
+    }
+
+    // Use the exact repeated key expected by the API (not photos[]).
+    // Rebuild the form for each retry: MultipartFile streams are single-use.
+    final form = FormData();
+    form.fields.add(MapEntry('questionnaire', jsonEncode(payload.toJson())));
+    for (final path in photoPaths) {
+      form.files.add(MapEntry('photos', await MultipartFile.fromFile(path)));
+    }
+    try {
+      final response = await service.dio.post<dynamic>(
+        ApiUrlConstant.questionnaireWithPhotos,
+        data: form,
+        options: Options(
+          headers: headers,
+          followRedirects: false,
+          sendTimeout: 120000,
+          receiveTimeout: 120000,
+        ),
+        onSendProgress: onSendProgress,
+      );
+      return response.statusCode;
+    } on DioError catch (error) {
+      return error.response?.statusCode;
+    }
   }
 
   Future<int?> _postForVisit(

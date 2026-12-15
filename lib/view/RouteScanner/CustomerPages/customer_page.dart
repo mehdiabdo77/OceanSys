@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/my_color.dart';
@@ -12,7 +12,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/app_bar.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/crm_dialog_description.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/customer_info.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/detect_product_category_intent.dart';
-import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/questionnaire_dialog.dart';
+import 'package:ocean_sys/view/RouteScanner/CustomerPages/questionnaire_page.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/send_disactive.dart';
 
 class CustomerPage extends StatefulWidget {
@@ -55,7 +55,7 @@ class _CustomerPageState extends State<CustomerPage> {
                         width: 80,
                         height: 80,
                         decoration: BoxDecoration(
-                          color: SolidColors.primaryColor.withOpacity(0.1),
+                          color: SolidColors.primaryColor.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -144,7 +144,7 @@ class _CustomerPageState extends State<CustomerPage> {
                       icon: Icons.assignment_outlined,
                       label: 'پرسش‌نامه',
                       color: SolidColors.primaryColor,
-                      onTap: () => showQuestionnaireDialog(context, customer),
+                      onTap: () => openQuestionnairePage(context, customer),
                     ),
                   ],
                 ),

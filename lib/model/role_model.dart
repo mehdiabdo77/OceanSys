@@ -36,12 +36,10 @@ class RoleModel {
       for (var v in json['permissions']) {
         permissions!.add(PermissionItemModel.fromJson(v));
       }
-      if (permission == null) {
-        permission = PermissionModel(
+      permission ??= PermissionModel(
           status: true,
           data: permissions,
         );
-      }
     }
   }
 }
