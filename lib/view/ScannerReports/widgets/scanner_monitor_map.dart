@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:ocean_sys/config/scanner_report_config.dart';
 import 'package:ocean_sys/model/ScannerReports/scanner_monitor_model.dart';
@@ -8,7 +8,11 @@ class ScannerMonitorMap extends StatefulWidget {
   final List<ScannerMonitorPoint> points;
   final ValueChanged<ScannerMonitorPoint> onPointTap;
 
-  const ScannerMonitorMap({super.key, required this.points, required this.onPointTap});
+  const ScannerMonitorMap({
+    super.key,
+    required this.points,
+    required this.onPointTap,
+  });
 
   @override
   State<ScannerMonitorMap> createState() => _ScannerMonitorMapState();
@@ -19,7 +23,8 @@ class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
   bool _ready = false;
   static const _tileUrl = ScannerReportConfig.tileUrl;
   static const _attribution = ScannerReportConfig.tileAttribution;
-  static final _showTiles = _tileUrl.startsWith('https://') && _attribution.trim().isNotEmpty;
+  static final _showTiles =
+      _tileUrl.startsWith('https://') && _attribution.trim().isNotEmpty;
 
   @override
   void dispose() {
@@ -38,11 +43,13 @@ class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
     final points = widget.points;
     if (points.isEmpty) return const SizedBox.shrink();
     final positions = points.map(_position).toList(growable: false);
-    final fit = positions.every((point) => point == positions.first) ? null : CameraFit.coordinates(
-      coordinates: positions,
-      padding: const EdgeInsets.fromLTRB(28, 56, 28, 38),
-      maxZoom: 17,
-    );
+    final fit = positions.every((point) => point == positions.first)
+        ? null
+        : CameraFit.coordinates(
+            coordinates: positions,
+            padding: const EdgeInsets.fromLTRB(28, 56, 28, 38),
+            maxZoom: 17,
+          );
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: SizedBox(
@@ -56,27 +63,43 @@ class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
                 initialZoom: 16,
                 initialCameraFit: fit,
                 maxZoom: 19,
-                onMapReady: () { if (mounted) setState(() => _ready = true); },
+                onMapReady: () {
+                  if (mounted) setState(() => _ready = true);
+                },
                 backgroundColor: colors.surfaceContainerHigh,
-                interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
+                interactionOptions: const InteractionOptions(
+                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                ),
               ),
               children: [
-                if (_showTiles) TileLayer(urlTemplate: _tileUrl, userAgentPackageName: 'marina360'),
-                MarkerLayer(markers: [
-                  for (final point in points.reversed)
-                    Marker(
-                      point: _position(point),
-                      width: 48,
-                      height: 48,
-                      alignment: Alignment.topCenter,
-                      child: IconButton(
-                        tooltip: point.title,
-                        color: colors.error,
-                        icon: const Icon(Icons.location_on, size: 32, shadows: [Shadow(color: Colors.white, blurRadius: 4)]),
-                        onPressed: () => widget.onPointTap(point),
+                if (_showTiles)
+                  TileLayer(
+                    urlTemplate: _tileUrl,
+                    userAgentPackageName: 'marina360',
+                  ),
+                MarkerLayer(
+                  markers: [
+                    for (final point in points.reversed)
+                      Marker(
+                        point: _position(point),
+                        width: 48,
+                        height: 48,
+                        alignment: Alignment.topCenter,
+                        child: IconButton(
+                          tooltip: point.title,
+                          color: colors.error,
+                          icon: const Icon(
+                            Icons.location_on,
+                            size: 32,
+                            shadows: [
+                              Shadow(color: Colors.white, blurRadius: 4),
+                            ],
+                          ),
+                          onPressed: () => widget.onPointTap(point),
+                        ),
                       ),
-                    ),
-                ]),
+                  ],
+                ),
               ],
             ),
             PositionedDirectional(
@@ -84,9 +107,15 @@ class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
               end: 8,
               child: IconButton.filledTonal(
                 tooltip: 'نمایش همهٔ نقاط بارگیری‌شده',
-                onPressed: !_ready ? null : () {
-                  if (fit == null) { _map.move(positions.first, 16); } else { _map.fitCamera(fit); }
-                },
+                onPressed: !_ready
+                    ? null
+                    : () {
+                        if (fit == null) {
+                          _map.move(positions.first, 16);
+                        } else {
+                          _map.fitCamera(fit);
+                        }
+                      },
                 icon: const Icon(Icons.fit_screen_outlined),
               ),
             ),
@@ -97,10 +126,19 @@ class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(8)),
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    child: Text(_showTiles ? _attribution : 'نقاط بدون نقشهٔ زمینه', style: Theme.of(context).textTheme.labelSmall),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    child: Text(
+                      _showTiles ? _attribution : 'نقاط بدون نقشهٔ زمینه',
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
                   ),
                 ),
               ),

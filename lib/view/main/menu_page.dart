@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/constans/permission_constans.dart';
+import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/constans/text_style.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/cubit/user/user_bloc.dart';
 import 'package:ocean_sys/cubit/user/user_state.dart';
 import 'package:ocean_sys/data/api_constant.dart';
@@ -9,7 +11,7 @@ import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
 import 'package:ocean_sys/gen/assets.gen.dart';
 import 'package:ocean_sys/data/repository/customer_repository.dart';
 import 'package:ocean_sys/view/ScannerReports/cubit/scanner_access_cubit.dart';
-import 'package:ocean_sys/view/ScannerReports/scanner_report_page.dart';
+import 'package:ocean_sys/view/ScannerReports/scanner_reports_page.dart';
 import 'package:ocean_sys/view/manage%20_user/user_manager.dart';
 import 'package:ocean_sys/view/route_manager/route_manager.dart';
 import 'package:ocean_sys/view/widgets/menuWidget.dart';
@@ -134,14 +136,17 @@ class _MenuPageState extends State<MenuPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => ScannerReportPage(
-                                repository: //cubit.repository,
-                                ScannerReportRepository(
-                                  dioService: DioService(),
-                                  baseUrl: Uri.parse(
-                                    ApiUrlConstant.scannerReportCustomers,
+                              builder: (_) => BlocProvider(
+                                create: (_) => ScannerAccessCubit(
+                                  ScannerReportRepository(
+                                    dioService: DioService(),
+                                    sessionToken: AppStorage.instance.read(
+                                      StorageKey.token,
+                                    ),
                                   ),
+                                  sharedSession: true,
                                 ),
+                                child: const ScannerReportsPage(),
                               ),
                             ),
                           );

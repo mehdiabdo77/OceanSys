@@ -16,15 +16,27 @@ class ScannerAccessCubit extends Cubit<ScannerAccessState> {
   CancelToken? _request;
 
   ScannerAccessCubit(this.repository, {required this.sharedSession})
-    : super(ScannerAccessState(repository.baseUrl == null
-        ? ScannerAccessStatus.unconfigured
-        : sharedSession ? ScannerAccessStatus.loading : ScannerAccessStatus.login)) {
+    : super(
+        ScannerAccessState(
+          sharedSession && repository.hasSession
+              ? ScannerAccessStatus.allowed
+              : repository.hasSession
+              ? ScannerAccessStatus.loading
+              : ScannerAccessStatus.login,
+        ),
+      ) {
     if (state.status == ScannerAccessStatus.loading) check();
   }
 
-  Future<void> check() => _verify();
+  // در نشست مشترک اپ، بررسی جداگانهٔ دسترسی لازم نیست؛ مجوز در منو
+  // سنجیده شده و خود درخواست‌ها در نبود دسترسی خطا برمی‌گردانند.
+  Future<void> check() async {
+    if (sharedSession) return;
+    await _verify();
+  }
 
-  Future<void> signIn(String username, String password) => _verify(username: username, password: password);
+  Future<void> signIn(String username, String password) =>
+      _verify(username: username, password: password);
 
   Future<void> _verify({String? username, String? password}) async {
     _request?.cancel();
@@ -38,15 +50,23 @@ class ScannerAccessCubit extends Cubit<ScannerAccessState> {
       if (request.isCancelled || isClosed) return;
       checkingAccess = true;
       await repository.checkAccess(request);
-      if (!isClosed && !request.isCancelled) emit(const ScannerAccessState(ScannerAccessStatus.allowed));
+      if (!isClosed && !request.isCancelled)
+        emit(const ScannerAccessState(ScannerAccessStatus.allowed));
     } catch (error) {
       if (isClosed || request.isCancelled) return;
-      final wrongCredentials = !checkingAccess && error is DioException && error.response?.statusCode == 401;
+      final wrongCredentials =
+          !checkingAccess &&
+          error is DioException &&
+          error.response?.statusCode == 401;
       if (!sharedSession) repository.clearSession();
-      emit(ScannerAccessState(
-        sharedSession ? ScannerAccessStatus.error : ScannerAccessStatus.login,
-        message: wrongCredentials ? 'نام کاربری یا رمز عبور اسکنر نادرست است.' : scannerReportError(error),
-      ));
+      emit(
+        ScannerAccessState(
+          sharedSession ? ScannerAccessStatus.error : ScannerAccessStatus.login,
+          message: wrongCredentials
+              ? 'نام کاربری یا رمز عبور اسکنر نادرست است.'
+              : scannerReportError(error),
+        ),
+      );
     }
   }
 

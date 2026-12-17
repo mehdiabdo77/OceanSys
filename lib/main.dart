@@ -1,7 +1,8 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
+    as flutter_localizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/view/auth/cubit/login_cubit.dart';
@@ -65,8 +66,14 @@ class MyApp extends StatelessWidget {
           locale: const Locale('fa'),
           supportedLocales: const [Locale('fa'), Locale('en')],
           localizationsDelegates: const [
+            // متریال پکیج material_ui برای ویجت‌های خود اپ.
             GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
+            // متریال استاندارد Flutter برای ویجت‌های پکیج‌های جانبی
+            // (مثل persian_datetime_picker) که روی package:flutter/material.dart
+            // ساخته شده‌اند.
+            // ignore: deprecated_member_use
+            flutter_localizations.GlobalMaterialLocalizations.delegate,
+            flutter_localizations.GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
           debugShowCheckedModeBanner: false,

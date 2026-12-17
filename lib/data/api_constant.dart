@@ -47,10 +47,18 @@ class ApiUrlConstant {
 
   static String updateUserStatus(String username) => '$baseUrl$username/status';
 
+  // Scanner Report
+  static String get scannerReportToken => login;
+
   static String get scannerReportAccess => '${baseUrl}scanner-report/access';
-  static String get scannerReportMonitor => '${baseUrl}scanner-report/monitor';
-  static String get scannerReportUsernames => '$scannerReportMonitor/usernames';
-  static String get scannerReportPoints => '$scannerReportMonitor/points';
+
   static String scannerReportHistory(int code, String section) =>
       '${scannerReportCustomer(code)}/history/$section';
+
+  // Scanner Monitor
+  static String get scannerMonitorUsernames =>
+      '${baseUrl}scanner-report/monitor/usernames';
+
+  static String get scannerMonitorPoints =>
+      '${baseUrl}scanner-report/monitor/points';
 }

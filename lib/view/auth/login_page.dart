@@ -347,7 +347,8 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
             style: MyDecorations.mainButtom,
             onPressed: () async {
               await context.read<LoginCubit>().saveServerAddress();
-              if (context.mounted && ModalRoute.of(context)?.isCurrent == true) {
+              if (context.mounted &&
+                  ModalRoute.of(context)?.isCurrent == true) {
                 Navigator.pop(context);
               }
             },
