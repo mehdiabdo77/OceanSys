@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/data/repository/user_repository.dart';
@@ -99,7 +98,7 @@ class _DialogSearchUserState extends State<DialogSearchUser> {
                         if (user.id != null) {
                           Navigator.pop(context, user);
                         } else {
-                          Get.snackbar("خطا", "این کاربر شناسه عددی ندارد");
+                          showAppSnackBar("خطا", "این کاربر شناسه عددی ندارد");
                         }
                       },
                     );

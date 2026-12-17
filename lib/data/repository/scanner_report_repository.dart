@@ -1,14 +1,14 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 import 'package:ocean_sys/model/RouteScannerModel/scanner_report_model.dart';
 
 class ScannerReportRepository {
-  final _storage = GetStorage();
+  final _storage = AppStorage.instance;
   final _dio = DioService().dio;
 
   Options _options({ResponseType responseType = ResponseType.json}) => Options(

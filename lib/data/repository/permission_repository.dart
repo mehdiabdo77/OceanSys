@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/data/repository/user_repository.dart';
@@ -11,7 +11,7 @@ import 'package:ocean_sys/model/role_model.dart';
 
 class PermissionRepository {
   final DioService _dioService = DioService();
-  final GetStorage _storage = GetStorage();
+  final _storage = AppStorage.instance;
   final UserRepository _userRepository = UserRepository();
 
   Future<List<UserModel>?> getAllUsers() async {
@@ -41,7 +41,7 @@ class PermissionRepository {
         return null;
       }
     } catch (e) {
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return null;
     }
   }
@@ -73,7 +73,7 @@ class PermissionRepository {
         return null;
       }
     } catch (e) {
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return null;
     }
   }
@@ -105,7 +105,7 @@ class PermissionRepository {
         return null;
       }
     } catch (e) {
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return null;
     }
   }
@@ -137,7 +137,7 @@ class PermissionRepository {
         return null;
       }
     } catch (e) {
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return null;
     }
   }
@@ -172,10 +172,10 @@ class PermissionRepository {
       print("Response status code: ${response.statusCode}");
       print("Response data: ${response.data}");
       if (response.statusCode == 200) {
-        Get.snackbar('موفق', 'دسترسی‌ها با موفقیت ویرایش شد');
+        showAppSnackBar('موفق', 'دسترسی‌ها با موفقیت ویرایش شد');
         return true;
       } else {
-        Get.snackbar(
+        showAppSnackBar(
           'خطا',
           'خطا در ویرایش دسترسی‌ها (کد: ${response.statusCode})',
         );
@@ -183,7 +183,7 @@ class PermissionRepository {
       }
     } catch (e) {
       print("Error in editUserPermissions: $e");
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return false;
     }
   }
@@ -218,10 +218,10 @@ class PermissionRepository {
       print("Response status code: ${response.statusCode}");
       print("Response data: ${response.data}");
       if (response.statusCode == 200) {
-        Get.snackbar('موفق', 'دسترسی‌های نقش با موفقیت ویرایش شد');
+        showAppSnackBar('موفق', 'دسترسی‌های نقش با موفقیت ویرایش شد');
         return true;
       } else {
-        Get.snackbar(
+        showAppSnackBar(
           'خطا',
           'خطا در ویرایش دسترسی‌های نقش (کد: ${response.statusCode})',
         );
@@ -229,7 +229,7 @@ class PermissionRepository {
       }
     } catch (e) {
       print("Error in editRolePermissions: $e");
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return false;
     }
   }

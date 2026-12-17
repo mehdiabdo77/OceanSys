@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
 import 'package:ocean_sys/model/permission_list_model.dart';
 import 'package:ocean_sys/model/role_model.dart';
@@ -105,20 +105,20 @@ class _PermissionsPageState extends State<PermissionsPage>
       body: BlocConsumer<PermissionCubit, PermissionState>(
         listener: (context, state) {
           if (state is UserStatusUpdated || state is UserRoleUpdated) {
-            Get.snackbar(
+            showAppSnackBar(
               'موفق',
               state is UserStatusUpdated
-                  ? (state).message
+                  ? state.message
                   : (state as UserRoleUpdated).message,
               backgroundColor: Colors.green.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
           } else if (state is PermissionError) {
-            Get.snackbar(
+            showAppSnackBar(
               'خطا',
               state.message,
               backgroundColor: Colors.red.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
           }
         },

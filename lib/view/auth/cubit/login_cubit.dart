@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
@@ -12,7 +12,7 @@ class LoginCubit extends Cubit<LoginState> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController serverAddressController = TextEditingController();
-  final storage = GetStorage();
+  final storage = AppStorage.instance;
 
   void init() {
     usernameController.text = storage.read(StorageKey.username) ?? '';
@@ -39,19 +39,19 @@ class LoginCubit extends Cubit<LoginState> {
     emit(LoginLoading());
 
     try {
-      Map<String, dynamic> map = {
-        'username': usernameController.text,
-        'password': passwordController.text,
-      };
-
-      var response = await DioService().postMetode(map, ApiUrlConstant.login);
-      print(response);
+      final username = usernameController.text;
+      final password = passwordController.text;
+      final response = await DioService().postMetode({
+        'username': username,
+        'password': password,
+      }, ApiUrlConstant.login);
 
       if (response.statusCode == 200) {
-        String token = response.data["access_token"];
-        storage.write(StorageKey.token, token);
-        storage.write(StorageKey.username, usernameController.text);
-        storage.write(StorageKey.password, passwordController.text);
+        await storage.writeAll({
+          StorageKey.token: response.data['access_token'] as String,
+          StorageKey.username: username,
+          StorageKey.password: password,
+        });
         emit(LoginSuccess());
       } else {
         emit(LoginError(response.statusMessage ?? 'خطای ناشناخته'));
@@ -61,13 +61,17 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  void saveServerAddress() {
-    String server = serverAddressController.text;
+  Future<void> saveServerAddress() async {
+    final server = serverAddressController.text.trim();
     if (server.isEmpty) {
-      emit(LoginError('لطفا ادرس سرور وارد کنید'));
+      emit(LoginError('لطفاً آدرس سرور را وارد کنید'));
       return;
     }
-    storage.write(StorageKey.serverAddress, server);
+    try {
+      await storage.write(StorageKey.serverAddress, server);
+    } catch (_) {
+      emit(LoginError('ذخیرهٔ آدرس سرور انجام نشد'));
+    }
   }
 
   @override

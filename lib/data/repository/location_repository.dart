@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/model/point_model.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
 class LocationRepository {
-  final storage = GetStorage();
+  final storage = AppStorage.instance;
 
   Future<void> sendUserLocation(LatAndlongModel payload) async {
     final token = storage.read(StorageKey.token);
@@ -19,9 +19,9 @@ class LocationRepository {
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       if (response.statusCode == 200) {
-        Get.snackbar("موفقیت", "اطلاعات با موفقیت ارسال شد");
+        showAppSnackBar("موفقیت", "اطلاعات با موفقیت ارسال شد");
       } else {
-        Get.snackbar(
+        showAppSnackBar(
           "خطا",
           "${response.statusMessage}",
           borderColor: Colors.red,
@@ -29,7 +29,7 @@ class LocationRepository {
         );
       }
     } catch (e) {
-      Get.snackbar("خطا", e.toString());
+      showAppSnackBar("خطا", e.toString());
     }
   }
 }

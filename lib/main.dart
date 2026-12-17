@@ -1,7 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/view/auth/cubit/login_cubit.dart';
 import 'package:ocean_sys/cubit/user/user_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
@@ -14,12 +16,12 @@ import 'package:ocean_sys/data/repository/customer_info_repository.dart';
 import 'package:ocean_sys/data/repository/location_repository.dart';
 import 'package:ocean_sys/data/repository/route_repository.dart';
 import 'package:ocean_sys/view/route_manager/bloc/route_bloc.dart';
-import 'package:ocean_sys/view/splash_screen.dart';
 import 'package:ocean_sys/route_manager/pages.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 
-void main() async {
-  await GetStorage.init();
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AppStorage.initialize();
   runApp(const MyApp());
 }
 
@@ -59,11 +61,17 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(create: (context) => MainBloc()),
         ],
-        child: GetMaterialApp(
-          locale: const Locale("fa"),
+        child: MaterialApp(
+          locale: const Locale('fa'),
+          supportedLocales: const [Locale('fa'), Locale('en')],
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           debugShowCheckedModeBanner: false,
-          getPages: Pages.pages,
-          home: const SplashScreen(),
+          routes: Pages.routes,
+          scaffoldMessengerKey: appScaffoldMessengerKey,
           theme: ThemeData(
             fontFamily: "dona",
             textTheme: const TextTheme(

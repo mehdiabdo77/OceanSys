@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/text_style.dart';
@@ -45,11 +45,11 @@ class _ChangeUserStatusViewState extends State<ChangeUserStatusView> {
       body: BlocConsumer<PermissionCubit, PermissionState>(
         listener: (context, state) {
           if (state is UserStatusUpdated) {
-            Get.snackbar(
+            showAppSnackBar(
               'موفق',
               state.message,
               backgroundColor: Colors.green.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
             setState(() {
               if (_selectedUser != null) {
@@ -57,11 +57,11 @@ class _ChangeUserStatusViewState extends State<ChangeUserStatusView> {
               }
             });
           } else if (state is PermissionError) {
-            Get.snackbar(
+            showAppSnackBar(
               'خطا',
               state.message,
               backgroundColor: Colors.red.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
           }
         },

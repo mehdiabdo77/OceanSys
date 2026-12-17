@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get/get.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/text_style.dart';
@@ -53,11 +53,11 @@ class _AddUserViewState extends State<AddUserView> {
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (_selectedRole == null) {
-        Get.snackbar(
+        showAppSnackBar(
           'خطا',
           'لطفاً یک نقش را انتخاب کنید',
           backgroundColor: Colors.red.withValues(alpha: 0.8),
-          colorText: Colors.white,
+          foregroundColor: Colors.white,
         );
         return;
       }
@@ -94,11 +94,11 @@ class _AddUserViewState extends State<AddUserView> {
       body: BlocConsumer<AddUserBloc, AddUserState>(
         listener: (context, state) {
           if (state is AddUserSuccess) {
-            Get.snackbar(
+            showAppSnackBar(
               'موفق',
               state.message,
               backgroundColor: Colors.green.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
             // خالی کردن فرم بعد از موفقیت
             _usernameController.clear();
@@ -110,11 +110,11 @@ class _AddUserViewState extends State<AddUserView> {
               _selectedRole = null;
             });
           } else if (state is AddUserFailure) {
-            Get.snackbar(
+            showAppSnackBar(
               'خطا',
               state.error,
               backgroundColor: Colors.red.withValues(alpha: 0.8),
-              colorText: Colors.white,
+              foregroundColor: Colors.white,
             );
           }
         },

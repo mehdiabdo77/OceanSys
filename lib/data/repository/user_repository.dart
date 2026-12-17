@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
@@ -8,7 +8,7 @@ import 'package:ocean_sys/model/UserModel/user_model.dart';
 
 class UserRepository {
   final DioService _dioService = DioService();
-  final GetStorage _storage = GetStorage();
+  final _storage = AppStorage.instance;
 
   Future<UserModel?> getUserData() async {
     try {
@@ -33,7 +33,7 @@ class UserRepository {
         return null;
       }
     } catch (e) {
-      Get.snackbar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
+      showAppSnackBar('خطا', 'خطا در برقراری ارتباط با سرور: $e');
       return null;
     }
   }

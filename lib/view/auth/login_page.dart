@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sensors_plus/sensors_plus.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
 import 'package:ocean_sys/constans/decrations.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/constans/text_style.dart';
@@ -26,7 +26,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
   final List<Bubble> _bubbles = [];
   late Timer _bubbleTimer;
   late AnimationController _waveController;
-  final storage = GetStorage();
+  final storage = AppStorage.instance;
   bool _hasSavedCredentials = false;
 
   @override
@@ -345,9 +345,11 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
         actions: [
           ElevatedButton(
             style: MyDecorations.mainButtom,
-            onPressed: () {
-              context.read<LoginCubit>().saveServerAddress();
-              Navigator.pop(context);
+            onPressed: () async {
+              await context.read<LoginCubit>().saveServerAddress();
+              if (context.mounted && ModalRoute.of(context)?.isCurrent == true) {
+                Navigator.pop(context);
+              }
             },
             child: Text("ذخیره", style: MyTextStyle.bottomstyle),
           ),

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/view/auth/cubit/login_cubit.dart';
 import 'package:ocean_sys/view/auth/cubit/login_state.dart';
@@ -13,8 +12,6 @@ class SplashScreen extends StatefulWidget {
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
-
-final storage = GetStorage();
 
 class _SplashScreenState extends State<SplashScreen> {
   bool _loading = true;

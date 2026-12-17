@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:get/get.dart' hide Response, FormData, MultipartFile;
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/database/local_db.dart';
@@ -15,7 +15,7 @@ import 'package:ocean_sys/model/RouteScannerModel/task_complete.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
 class CustomerRepository {
-  final storage = GetStorage();
+  final storage = AppStorage.instance;
 
   Future<int?> sendDisActiveDescription(
     dynamic customerCode,
@@ -176,7 +176,7 @@ class CustomerRepository {
     String? visitGroupId,
   ) async {
     if (visitGroupId == null) {
-      Get.snackbar(
+      showAppSnackBar(
         'خطا',
         'گروه بازدید مشخص نیست. فهرست مشتریان را دوباره دریافت کنید.',
       );
@@ -206,24 +206,24 @@ class CustomerRepository {
     Map<String, dynamic> map,
   ) async {
     if (response == null) {
-      Get.snackbar("خطا", "پاسخ سرور دریافت نشد (null)");
+      showAppSnackBar("خطا", "پاسخ سرور دریافت نشد (null)");
       await _saveForOfflineSending(url, map, "Null response");
       return null;
     }
     switch (response.statusCode) {
       case 200:
-        Get.snackbar("موفقیت", "اطلاعات با موفقیت ارسال شد");
+        showAppSnackBar("موفقیت", "اطلاعات با موفقیت ارسال شد");
         return response.statusCode;
       case 409:
-        Get.snackbar("خطا", "مشتری قبلا غیر فعال شده است");
+        showAppSnackBar("خطا", "مشتری قبلا غیر فعال شده است");
         return response.statusCode;
       case 404:
-        Get.snackbar("خطا", "بازدید این مشتری در گروه انتخاب‌شده پیدا نشد");
+        showAppSnackBar("خطا", "بازدید این مشتری در گروه انتخاب‌شده پیدا نشد");
         return response.statusCode;
       case 0:
       case 1:
       case -1:
-        Get.snackbar("خطا", "اینترنت یا سرور قطع است بعد اطلاعات ذخیره میشود");
+        showAppSnackBar("خطا", "اینترنت یا سرور قطع است بعد اطلاعات ذخیره میشود");
         await _saveForOfflineSending(
           url,
           map,
@@ -231,7 +231,7 @@ class CustomerRepository {
         );
         return response.statusCode;
       default:
-        Get.snackbar(
+        showAppSnackBar(
           "خطا",
           "${response.statusMessage}",
           borderColor: Colors.red,
@@ -247,13 +247,13 @@ class CustomerRepository {
     String errorMessage,
   ) async {
     await LocalDb.insertRequest(url, jsonEncode(map));
-    Get.snackbar("ذخیره شد", "اطلاعات ذخیره شد و بعدا ارسال خواهد شد");
+    showAppSnackBar("ذخیره شد", "اطلاعات ذخیره شد و بعدا ارسال خواهد شد");
   }
 
   Future<void> sendOfflineRequest() async {
     final token = storage.read(StorageKey.token);
     if (token == null || token.isEmpty) {
-      Get.snackbar(
+      showAppSnackBar(
         "خطا",
         "توکن معتبر برای ارسال درخواست‌های آفلاین وجود ندارد",
       );
@@ -261,7 +261,7 @@ class CustomerRepository {
     }
     final requests = await LocalDb.getPendingRequests();
     if (requests.isEmpty) {
-      Get.snackbar("اطلاع", "درخواست آفلاینی برای ارسال وجود ندارد");
+      showAppSnackBar("اطلاع", "درخواست آفلاینی برای ارسال وجود ندارد");
       return;
     }
     int successCount = 0;
@@ -287,16 +287,16 @@ class CustomerRepository {
       }
     }
     if (successCount > 0 && failCount == 0) {
-      Get.snackbar("موفقیت", "$successCount درخواست با موفقیت ارسال شد");
+      showAppSnackBar("موفقیت", "$successCount درخواست با موفقیت ارسال شد");
     } else if (successCount > 0 && failCount > 0) {
-      Get.snackbar(
+      showAppSnackBar(
         "ارسال ناقص",
         "$successCount درخواست ارسال شد، $failCount درخواست ناموفق بود",
         borderColor: Colors.orange,
         borderWidth: 2,
       );
     } else {
-      Get.snackbar(
+      showAppSnackBar(
         "خطا",
         "ارسال درخواست‌های آفلاین ناموفق بود",
         borderColor: Colors.red,

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:ocean_sys/data/storage/app_storage.dart';
+import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
@@ -8,13 +8,13 @@ import 'package:ocean_sys/model/route_model.dart';
 
 class RouteRepository {
   final DioService _dioService = DioService();
-  final GetStorage _storage = GetStorage();
+  final _storage = AppStorage.instance;
 
   Future<bool> setRoute(RouteModel routeModel) async {
     try {
       final token = _storage.read(StorageKey.token);
       if (token == null) {
-        Get.snackbar("خطا", "توکن احراز هویت یافت نشد");
+        showAppSnackBar("خطا", "توکن احراز هویت یافت نشد");
         return false;
       }
 
@@ -31,18 +31,18 @@ class RouteRepository {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Get.snackbar("موفقیت", "مسیر با موفقیت ثبت شد");
+        showAppSnackBar("موفقیت", "مسیر با موفقیت ثبت شد");
         return true;
       } else {
         String message = response.statusMessage ?? "خطا در ثبت مسیر";
         if (response.data != null && response.data['detail'] != null) {
           message = response.data['detail'].toString();
         }
-        Get.snackbar("خطا", message);
+        showAppSnackBar("خطا", message);
         return false;
       }
     } catch (e) {
-      Get.snackbar("خطا", "خطا در ارتباط با سرور: $e");
+      showAppSnackBar("خطا", "خطا در ارتباط با سرور: $e");
       return false;
     }
   }
@@ -51,7 +51,7 @@ class RouteRepository {
     try {
       final token = _storage.read(StorageKey.token);
       if (token == null) {
-        Get.snackbar("خطا", "توکن احراز هویت یافت نشد");
+        showAppSnackBar("خطا", "توکن احراز هویت یافت نشد");
         return false;
       }
 
@@ -69,14 +69,14 @@ class RouteRepository {
       );
 
       if (response.statusCode == 200 || response.statusCode == 204) {
-        Get.snackbar("موفقیت", "مسیر با موفقیت حذف شد");
+        showAppSnackBar("موفقیت", "مسیر با موفقیت حذف شد");
         return true;
       } else {
         String message = response.statusMessage ?? "خطا در حذف مسیر";
         if (response.data != null && response.data['detail'] != null) {
           message = response.data['detail'].toString();
         }
-        Get.snackbar("خطا", message);
+        showAppSnackBar("خطا", message);
         return false;
       }
     } catch (e) {
@@ -85,9 +85,9 @@ class RouteRepository {
         if (e.response?.data != null && e.response?.data['detail'] != null) {
           message = e.response!.data['detail'].toString();
         }
-        Get.snackbar("خطا", message);
+        showAppSnackBar("خطا", message);
       } else {
-        Get.snackbar("خطا", "خطا در ارتباط با سرور: $e");
+        showAppSnackBar("خطا", "خطا در ارتباط با سرور: $e");
       }
       return false;
     }
