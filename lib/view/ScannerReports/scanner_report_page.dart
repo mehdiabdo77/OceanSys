@@ -1,72 +1,46 @@
-import 'dart:async';
 import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
 import 'package:ocean_sys/model/RouteScannerModel/scanner_report_model.dart';
+import 'package:ocean_sys/model/ScannerReports/scanner_monitor_model.dart';
+import 'package:ocean_sys/view/ScannerReports/cubit/scanner_page_cubit.dart';
 
-part 'widget/scanner_report_sections.dart';
-part 'widget/scanner_report_photos.dart';
+part 'widgets/scanner_report_sections.dart';
+part 'widgets/scanner_report_photos.dart';
 
-class ScannerReportPage extends StatefulWidget {
-  final ScannerReportRepository repository;
+class ScannerReportPage extends StatelessWidget {
+
 
   const ScannerReportPage({super.key, required this.repository});
-
+  final ScannerReportRepository repository;
   @override
-  State<ScannerReportPage> createState() => _ScannerReportPageState();
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => ScannerPageCubit<ScannerReportCustomer>((search, _, request) async {
+      final customers = await repository.customers(search, cancelToken: request);
+      return ScannerMonitorPageData(customers, null);
+    }),
+    child: _ScannerCustomerList(repository: repository),
+  );
 }
 
-class _ScannerReportPageState extends State<ScannerReportPage> {
-  final _controller = TextEditingController();
-  Timer? _debounce;
-  CancelToken? _request;
-  List<ScannerReportCustomer>? _customers;
-  Object? _error;
+class _ScannerCustomerList extends StatefulWidget {
+  final ScannerReportRepository repository;
+
+  const _ScannerCustomerList({required this.repository});
 
   @override
-  void initState() {
-    super.initState();
-    _load();
-  }
+  State<_ScannerCustomerList> createState() => _ScannerCustomerListState();
+}
+
+class _ScannerCustomerListState extends State<_ScannerCustomerList> {
+  final _controller = TextEditingController();
 
   @override
   void dispose() {
-    _debounce?.cancel();
-    _request?.cancel();
     _controller.dispose();
     super.dispose();
-  }
-
-  void _searchChanged(String _) {
-    _request?.cancel();
-    _debounce?.cancel();
-    setState(() {
-      _customers = null;
-      _error = null;
-    });
-    _debounce = Timer(const Duration(milliseconds: 300), _load);
-  }
-
-  Future<void> _load() async {
-    _debounce?.cancel();
-    _request?.cancel();
-    final request = _request = CancelToken();
-    setState(() => _error = null);
-    try {
-      final customers = await widget.repository.customers(
-        _controller.text.trim(),
-        cancelToken: request,
-      );
-      if (mounted && !request.isCancelled) {
-        setState(() => _customers = customers);
-      }
-    } catch (error) {
-      if (mounted && !request.isCancelled) {
-        setState(() => _error = error);
-      }
-    }
   }
 
   void _openCustomer(ScannerReportCustomer customer) {
@@ -81,14 +55,16 @@ class _ScannerReportPageState extends State<ScannerReportPage> {
 
   @override
   Widget build(BuildContext context) {
-    final customers = _customers;
-    final error = _error;
+    final cubit = context.read<ScannerPageCubit<ScannerReportCustomer>>();
+    final state = context.watch<ScannerPageCubit<ScannerReportCustomer>>().state;
+    final customers = state.items;
+    final error = state.error;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('گزارش اسکنر مسیر')),
+        appBar: AppBar(title: const Text('گزارش مشتریان', style: TextStyle(color: Colors.white))),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -107,8 +83,8 @@ class _ScannerReportPageState extends State<ScannerReportPage> {
                           controller: _controller,
                           maxLength: 150,
                           textInputAction: TextInputAction.search,
-                          onChanged: _searchChanged,
-                          onSubmitted: (_) => _load(),
+                          onChanged: cubit.search,
+                          onSubmitted: (_) => cubit.refresh(),
                           decoration: InputDecoration(
                             labelText: 'جست‌وجوی مشتری',
                             hintText: 'نام، تابلو، کد مشتری یا کد ملی',
@@ -123,7 +99,7 @@ class _ScannerReportPageState extends State<ScannerReportPage> {
                                     tooltip: 'پاک کردن جست‌وجو',
                                     onPressed: () {
                                       _controller.clear();
-                                      _searchChanged('');
+                                      cubit.search('');
                                     },
                                     icon: const Icon(Icons.clear),
                                   ),
@@ -134,11 +110,11 @@ class _ScannerReportPageState extends State<ScannerReportPage> {
                   ),
                   Expanded(
                     child: error != null
-                        ? Center(child: _ReportError(error: error, onRetry: _load))
-                        : customers == null
+                        ? Center(child: _ReportError(error: error, onRetry: cubit.refresh))
+                        : state.loading
                         ? const Center(child: CircularProgressIndicator())
                         : RefreshIndicator(
-                            onRefresh: _load,
+                            onRefresh: cubit.refresh,
                             child: ListView.separated(
                               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                               physics: const AlwaysScrollableScrollPhysics(),
@@ -228,7 +204,7 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('پروندهٔ مشتری')),
+        appBar: AppBar(title: const Text('پروندهٔ مشتری', style: TextStyle(color: Colors.white))),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -353,13 +329,8 @@ class _ReportError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final failure = error;
-    final status = failure is DioError ? failure.response?.statusCode : null;
-    final message = switch (status) {
-      401 => 'نشست شما معتبر نیست. دوباره وارد شوید.',
-      403 => 'مجوز مشاهدهٔ گزارش اسکنر مسیر را ندارید.',
-      404 => 'اطلاعات موردنظر پیدا نشد.',
-      _ => 'دریافت اطلاعات ممکن نشد. اتصال به سرور را بررسی کنید.',
-    };
+    final status = failure is DioException ? failure.response?.statusCode : null;
+    final message = scannerReportError(error);
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(

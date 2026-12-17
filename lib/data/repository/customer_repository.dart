@@ -35,7 +35,10 @@ class CustomerRepository {
     );
   }
 
-  Future<int?> taskComplete(var customerCode, {required String? visitGroupId}) async {
+  Future<int?> taskComplete(
+    var customerCode, {
+    required String? visitGroupId,
+  }) async {
     final payload = TaskComplete(customerCode: customerCode.toString());
     return _postForVisit(
       ApiUrlConstant.taskComplete,
@@ -140,7 +143,10 @@ class CustomerRepository {
       final Response<dynamic> response = await service.postJson(
         payload.toJson(),
         ApiUrlConstant.questionnaire,
-        options: Options(headers: headers, contentType: Headers.jsonContentType),
+        options: Options(
+          headers: headers,
+          contentType: Headers.jsonContentType,
+        ),
       );
       return response.statusCode;
     }
@@ -159,8 +165,8 @@ class CustomerRepository {
         options: Options(
           headers: headers,
           followRedirects: false,
-          sendTimeout: 120000,
-          receiveTimeout: 120000,
+          sendTimeout: const Duration(seconds: 120),
+          receiveTimeout: const Duration(seconds: 120),
         ),
         onSendProgress: onSendProgress,
       );
@@ -223,7 +229,10 @@ class CustomerRepository {
       case 0:
       case 1:
       case -1:
-        showAppSnackBar("خطا", "اینترنت یا سرور قطع است بعد اطلاعات ذخیره میشود");
+        showAppSnackBar(
+          "خطا",
+          "اینترنت یا سرور قطع است بعد اطلاعات ذخیره میشود",
+        );
         await _saveForOfflineSending(
           url,
           map,

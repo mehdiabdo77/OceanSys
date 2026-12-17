@@ -5,12 +5,16 @@ import 'dart:io';
 
 class DioService {
   Dio dio = Dio(
-    BaseOptions(connectTimeout: 5000, receiveTimeout: 5000, sendTimeout: 5000),
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 5),
+      sendTimeout: const Duration(seconds: 5),
+    ),
   );
 
   Response _handleError(DioError err) {
     // وقتی اینترنتم قطع است
-    if (err.type == DioErrorType.other && err.error is SocketException) {
+    if (err.type == DioExceptionType.unknown && err.error is SocketException) {
       return Response(
         requestOptions: err.requestOptions,
         statusCode: 0,
@@ -135,16 +139,16 @@ class DioService {
           return value;
         })
         .catchError((err) {
-      if (err is DioError) {
-        return _handleError(err);
-      }
-      // خطای که ناشناخته است و تو لیستم نیست
-      return Response(
-        requestOptions: RequestOptions(path: url),
-        statusCode: -1,
-        statusMessage: 'خطای غیرمنتظره: ${err.toString()}',
-      );
-    });
+          if (err is DioError) {
+            return _handleError(err);
+          }
+          // خطای که ناشناخته است و تو لیستم نیست
+          return Response(
+            requestOptions: RequestOptions(path: url),
+            statusCode: -1,
+            statusMessage: 'خطای غیرمنتظره: ${err.toString()}',
+          );
+        });
   }
 
   /// ارسال PATCH به صورت JSON
@@ -166,16 +170,16 @@ class DioService {
           return value;
         })
         .catchError((err) {
-      if (err is DioError) {
-        return _handleError(err);
-      }
-      // خطای که ناشناخته است و تو لیستم نیست
-      return Response(
-        requestOptions: RequestOptions(path: url),
-        statusCode: -1,
-        statusMessage: 'خطای غیرمنتظره: ${err.toString()}',
-      );
-    });
+          if (err is DioError) {
+            return _handleError(err);
+          }
+          // خطای که ناشناخته است و تو لیستم نیست
+          return Response(
+            requestOptions: RequestOptions(path: url),
+            statusCode: -1,
+            statusMessage: 'خطای غیرمنتظره: ${err.toString()}',
+          );
+        });
   }
 }
 

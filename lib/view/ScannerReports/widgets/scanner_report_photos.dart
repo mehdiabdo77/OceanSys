@@ -15,6 +15,7 @@ class _CustomerPhotos extends StatelessWidget {
         code,
         beforeId: beforeId,
         questionnaireId: questionnaireId,
+        preview: preview,
         cancelToken: token,
       ),
       empty: const _ReportEmpty(icon: Icons.photo_outlined, message: 'عکسی برای این بخش ثبت نشده است.'),
@@ -185,7 +186,7 @@ class _ReportPhotoViewerState extends State<_ReportPhotoViewer> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('عکس بازدید')),
+        appBar: AppBar(title: const Text('عکس بازدید', style: TextStyle(color: Colors.white))),
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

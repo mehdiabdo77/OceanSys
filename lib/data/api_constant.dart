@@ -21,15 +21,19 @@ class ApiUrlConstant {
   static String get coustmoerinfo => '${baseUrl}getCustomerData';
   static String get disactiveCode => '${baseUrl}disActiveCustomer';
   static String get productCategory => '${baseUrl}ProductCategory';
-  static String get crmCustomerDescription => '${baseUrl}CRMCustomerDescription';
+  static String get crmCustomerDescription =>
+      '${baseUrl}CRMCustomerDescription';
   static String get editCoustomerInfo => '${baseUrl}editcoustomerinfo';
   static String get questionnaire => '${baseUrl}questionnaire';
   static String get questionnaireOptions => '${baseUrl}questionnaire/options';
   static String get questionnaireWithPhotos =>
       '${baseUrl}questionnaire/with-photos';
-  static String get scannerReportCustomers => '${baseUrl}scanner-report/customers';
-  static String scannerReportCustomer(int code) => '$scannerReportCustomers/$code';
-  static String scannerReportPhotos(int code) => '${scannerReportCustomer(code)}/photos';
+  static String get scannerReportCustomers =>
+      '${baseUrl}scanner-report/customers';
+  static String scannerReportCustomer(int code) =>
+      '$scannerReportCustomers/$code';
+  static String scannerReportPhotos(int code) =>
+      '${scannerReportCustomer(code)}/photos';
   static String scannerReportPhoto(int code, int photoId) =>
       '${scannerReportPhotos(code)}/$photoId/content';
   static String get latAndLong => '${baseUrl}point';
@@ -38,7 +42,15 @@ class ApiUrlConstant {
   static String get deleteRoute => '${baseUrl}del_rout';
 
   static String get changeUserRole => '${baseUrl}change_user_role';
-  static String get getAllRolesPermissions => '${baseUrl}get_all_roles_permissions';
+  static String get getAllRolesPermissions =>
+      '${baseUrl}get_all_roles_permissions';
 
   static String updateUserStatus(String username) => '$baseUrl$username/status';
+
+  static String get scannerReportAccess => '${baseUrl}scanner-report/access';
+  static String get scannerReportMonitor => '${baseUrl}scanner-report/monitor';
+  static String get scannerReportUsernames => '$scannerReportMonitor/usernames';
+  static String get scannerReportPoints => '$scannerReportMonitor/points';
+  static String scannerReportHistory(int code, String section) =>
+      '${scannerReportCustomer(code)}/history/$section';
 }
