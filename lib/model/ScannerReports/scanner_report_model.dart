@@ -42,15 +42,31 @@ class ScannerReportDetail {
           : ScannerReportEdit.fromJson(json['edit'] as Map<String, dynamic>);
 }
 
+class ScannerReportFormPoint {
+  final double latitude;
+  final double longitude;
+  final DateTime? capturedAt;
+
+  ScannerReportFormPoint.fromJson(Map<String, dynamic> json)
+    : latitude = (json['latitude'] as num).toDouble(),
+      longitude = (json['longitude'] as num).toDouble(),
+      capturedAt = DateTime.tryParse(json['captured_at']?.toString() ?? '');
+}
+
 class ScannerReportSubmission {
   final DateTime? createdAt;
   final String? submittedBy;
   final String? visitGroupId;
+  final ScannerReportFormPoint? mapPoint;
 
   ScannerReportSubmission.fromJson(Map<String, dynamic> json)
     : createdAt = DateTime.tryParse(json['created_at']?.toString() ?? ''),
       submittedBy = json['submitted_by'] as String?,
-      visitGroupId = json['visit_group_id'] as String?;
+      visitGroupId = json['visit_group_id'] as String?,
+      mapPoint = switch (json['map_point']) {
+        final Map<String, dynamic> point => ScannerReportFormPoint.fromJson(point),
+        _ => null,
+      };
 }
 
 class ScannerReportDeactivation extends ScannerReportSubmission {

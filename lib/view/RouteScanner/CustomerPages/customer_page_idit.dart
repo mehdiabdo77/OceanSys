@@ -10,6 +10,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_state.dart';
 
+/// فرم ویرایش مشخصات مشتری انتخاب‌شده از فهرست اسکنر.
 class CustomerPageIdit extends StatefulWidget {
   final int? index;
 
@@ -19,6 +20,7 @@ class CustomerPageIdit extends StatefulWidget {
   State<CustomerPageIdit> createState() => _CustomerPageIditState();
 }
 
+/// فیلدها را نمایش می‌دهد، ورودی را بررسی می‌کند و ثبت را به BLoC ویرایش می‌سپارد.
 class _CustomerPageIditState extends State<CustomerPageIdit> {
   final _formKey = GlobalKey<FormState>();
 
@@ -26,6 +28,7 @@ class _CustomerPageIditState extends State<CustomerPageIdit> {
   final RegExp _phoneReg = RegExp(r'^(021|026)\d{8}$');
   final RegExp _tenDigits = RegExp(r'^\d{10}$');
 
+  /// فیلد خالی را می‌پذیرد؛ مقدار واردشده باید با الگوی همان فیلد سازگار باشد.
   String? _validator(RegExp pattern, String label, String? v) {
     if (v == null || v.isEmpty) return null;
     if (!pattern.hasMatch(v)) {

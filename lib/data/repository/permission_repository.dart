@@ -9,11 +9,13 @@ import 'package:ocean_sys/model/UserModel/user_model.dart';
 import 'package:ocean_sys/model/permission_list_model.dart';
 import 'package:ocean_sys/model/role_model.dart';
 
+/// فهرست کاربران، نقش‌ها و مجوزها را می‌گیرد و تغییرات مدیریت دسترسی را می‌فرستد.
 class PermissionRepository {
   final DioService _dioService = DioService();
   final _storage = AppStorage.instance;
   final UserRepository _userRepository = UserRepository();
 
+  /// کاربران را برای نمایش در صفحهٔ مدیریت دسترسی دریافت می‌کند.
   Future<List<UserModel>?> getAllUsers() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -46,6 +48,7 @@ class PermissionRepository {
     }
   }
 
+  /// فهرست نقش‌های قابل انتخاب را از سرور می‌گیرد.
   Future<List<RoleModel>?> getRoles() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -78,6 +81,7 @@ class PermissionRepository {
     }
   }
 
+  /// نقش‌ها را همراه مجوزهای فعلی هر نقش می‌گیرد.
   Future<List<RoleModel>?> getAllRolesPermissions() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -110,6 +114,7 @@ class PermissionRepository {
     }
   }
 
+  /// فهرست مجوزهایی را می‌گیرد که می‌توان روی نقش یا کاربر اعمال کرد.
   Future<List<PermissionListModel>?> getPermissions() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -142,6 +147,7 @@ class PermissionRepository {
     }
   }
 
+  /// مجوزهای اختصاصی را با شناسهٔ کاربر برای ثبت می‌فرستد.
   Future<bool> editUserPermissions({
     required int userId,
     required List<Map<String, dynamic>> permissions,
@@ -188,6 +194,7 @@ class PermissionRepository {
     }
   }
 
+  /// تغییر مجوزهای یک نقش را با نام همان نقش برای ثبت می‌فرستد.
   Future<bool> editRolePermissions({
     required String roleName,
     required List<Map<String, dynamic>> permissions,
@@ -234,6 +241,7 @@ class PermissionRepository {
     }
   }
 
+  /// فعال یا غیرفعال کردن حساب را به مخزن کاربران می‌سپارد.
   Future<Map<String, dynamic>?> updateUserStatus({
     required String username,
     required bool isActive,
@@ -244,6 +252,7 @@ class PermissionRepository {
     );
   }
 
+  /// نام کاربر و نقش جدید را می‌فرستد و پیام موفقیت یا خطای سرور را برمی‌گرداند.
   Future<Map<String, dynamic>?> updateUserRole({
     required String username,
     required String roleName,

@@ -1,3 +1,4 @@
+/// اطلاعات شناسایی بازدید را برای درخواست تکمیل آن نگه می‌دارد.
 class TaskComplete {
   final String customerCode;
 

@@ -10,6 +10,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
 
+/// پنجرهٔ انتخاب چند دستهٔ محصول را باز می‌کند و انتخاب‌ها را یکجا به BLoC می‌دهد.
 void detectProductCategoryIntent(BuildContext context, CustomerInfoModel customer) {
   const List<String> products = [
     'انرژی زا',

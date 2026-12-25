@@ -2,11 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/data/repository/permission_repository.dart';
 import 'permission_state.dart';
 
+/// داده‌ها و درخواست‌های صفحهٔ مدیریت کاربران، نقش‌ها و دسترسی‌ها را هماهنگ می‌کند.
 class PermissionCubit extends Cubit<PermissionState> {
   final PermissionRepository repository = PermissionRepository();
 
   PermissionCubit() : super(PermissionInitial());
 
+  /// کاربران، نقش‌ها و فهرست مجوزها را می‌گیرد؛ صفحه به هر سه فهرست نیاز دارد.
   Future<void> loadData() async {
     emit(PermissionLoading());
     try {
@@ -30,6 +32,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     }
   }
 
+  /// مجوزهای اختصاصی کاربر را ذخیره و بعد از موفقیت، فهرست‌ها را تازه می‌کند.
   Future<void> updateUserPermissions({
     required int userId,
     required List<Map<String, dynamic>> permissions,
@@ -51,6 +54,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     }
   }
 
+  /// مجوزهای نقش را ذخیره و بعد از موفقیت، فهرست‌ها را تازه می‌کند.
   Future<void> updateRolePermissions({
     required String roleName,
     required List<Map<String, dynamic>> permissions,
@@ -72,6 +76,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     }
   }
 
+  /// حساب را فعال یا غیرفعال می‌کند و نتیجه را به صفحه اعلام می‌کند.
   Future<void> updateUserStatus({
     required String username,
     required bool isActive,
@@ -93,6 +98,7 @@ class PermissionCubit extends Cubit<PermissionState> {
     }
   }
 
+  /// نقش کاربر را عوض می‌کند و در صورت موفقیت، داده‌های نمایش را دوباره می‌گیرد.
   Future<void> updateUserRole({
     required String username,
     required String roleName,

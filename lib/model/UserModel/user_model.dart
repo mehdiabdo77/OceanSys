@@ -1,5 +1,6 @@
 import 'package:ocean_sys/model/UserModel/Permission_model.dart';
 
+/// مشخصات حساب، نقش، وضعیت فعال بودن و مجوزها را از پاسخ API نگه می‌دارد.
 class UserModel {
   int? id;
   String? user;

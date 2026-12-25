@@ -1,11 +1,14 @@
+/// نوع پایهٔ فرمان‌های دریافت و ارسال موقعیت.
 abstract class LocationSyncEvent {}
 
+/// فعال یا غیرفعال بودن ارسال دوره‌ای موقعیت را مشخص می‌کند.
 class StartLocationSync extends LocationSyncEvent {
   final bool enabled;
 
   StartLocationSync({required this.enabled});
 }
 
+/// درخواست خواندن پیاپی GPS برای نقشه با تنظیمات فاصله و زمان.
 class StartFastUpdates extends LocationSyncEvent {
   final Duration androidInterval;
   final int distanceFilter;
@@ -15,8 +18,10 @@ class StartFastUpdates extends LocationSyncEvent {
   });
 }
 
+/// درخواست لغو اشتراک ذخیره‌شدهٔ دریافت سریع موقعیت.
 class StopFastUpdates extends LocationSyncEvent {}
 
+/// درخواست اصلاح مختصات مشتری با نقطهٔ انتخابی یا GPS گوشی.
 class ChangeLocation extends LocationSyncEvent {
   final String customerCode;
 
@@ -28,9 +33,8 @@ class ChangeLocation extends LocationSyncEvent {
   ChangeLocation(this.customerCode, {this.lat, this.long});
 }
 
+/// درخواست خواندن مختصات فعلی برای به‌روزرسانی نقشه، بدون ارسال به سرور.
 class RequestCurrentLocation extends LocationSyncEvent {}
 
-class SendUserLocation extends LocationSyncEvent {
-  final String? customerCode;
-  SendUserLocation([this.customerCode]);
-}
+/// درخواست خواندن و ارسال موقعیت فعلی برای رهگیری کاربر.
+class SendUserLocation extends LocationSyncEvent {}

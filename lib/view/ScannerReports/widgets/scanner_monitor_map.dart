@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:ocean_sys/config/scanner_report_config.dart';
 import 'package:ocean_sys/model/ScannerReports/scanner_monitor_model.dart';
 
+/// نقاط پایش را روی نقشه نشان می‌دهد و انتخاب هر نشانگر را به صفحه خبر می‌دهد.
 class ScannerMonitorMap extends StatefulWidget {
   final List<ScannerMonitorPoint> points;
   final ValueChanged<ScannerMonitorPoint> onPointTap;
@@ -18,6 +19,7 @@ class ScannerMonitorMap extends StatefulWidget {
   State<ScannerMonitorMap> createState() => _ScannerMonitorMapState();
 }
 
+/// کنترل نقشه، محدودهٔ نمایش نقاط و آماده‌بودن نقشه برای جابه‌جایی را مدیریت می‌کند.
 class _ScannerMonitorMapState extends State<ScannerMonitorMap> {
   final _map = MapController();
   bool _ready = false;

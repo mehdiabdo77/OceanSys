@@ -7,9 +7,11 @@ import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/model/point_model.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
+/// نقطه‌های رهگیری کاربر و اصلاح مختصات مشتری را به API موقعیت می‌فرستد.
 class LocationRepository {
   final storage = AppStorage.instance;
 
+  /// مدل نقطه را با توکن فعلی می‌فرستد و نتیجهٔ ارسال را نمایش می‌دهد.
   Future<void> sendUserLocation(LatAndlongModel payload) async {
     final token = storage.read(StorageKey.token);
     try {

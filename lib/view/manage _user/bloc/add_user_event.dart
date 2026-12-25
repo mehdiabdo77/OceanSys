@@ -1,9 +1,12 @@
 part of 'add_user_bloc.dart';
 
+/// نوع پایهٔ رویدادهای ساخت حساب کاربری.
 abstract class AddUserEvent {}
 
+/// درخواست دریافت نقش‌های قابل انتخاب در فرم.
 class FetchRolesEvent extends AddUserEvent {}
 
+/// ورودی‌های فرم ساخت حساب را به بلوک تحویل می‌دهد.
 class SubmitAddUserEvent extends AddUserEvent {
   final String username;
   final String firstName;

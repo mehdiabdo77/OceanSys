@@ -1,30 +1,37 @@
+/// نوع پایهٔ رویدادهای فرم‌های مشتری.
 abstract class CustomerEditEvent {}
 
+/// مقدار جدید گزینهٔ مراجعه به مشتری را می‌آورد.
 class ToggleCustomerVisit extends CustomerEditEvent {
   final bool value;
   ToggleCustomerVisit(this.value);
 }
 
+/// مقدار جدید گزینهٔ حضور صاحب فروشگاه را می‌آورد.
 class ToggleOwnerInShop extends CustomerEditEvent {
   final bool value;
   ToggleOwnerInShop(this.value);
 }
 
+/// مقدار جدید گزینهٔ همکاری مشتری را می‌آورد.
 class ToggleCooperation extends CustomerEditEvent {
   final bool value;
   ToggleCooperation(this.value);
 }
 
+/// دلیل انتخاب‌شده برای غیرفعال‌سازی را مشخص می‌کند.
 class SelectDisActive extends CustomerEditEvent {
   final String value;
   SelectDisActive(this.value);
 }
 
+/// انتخاب یک دستهٔ محصول را فعال یا لغو می‌کند.
 class ToggleProduct extends CustomerEditEvent {
   final String product;
   ToggleProduct(this.product);
 }
 
+/// اطلاعات لازم برای ثبت دلیل و توضیح غیرفعال‌سازی را حمل می‌کند.
 class SendDisActiveDescription extends CustomerEditEvent {
   final dynamic customerCode;
   final String selectedDisActive;
@@ -38,12 +45,14 @@ class SendDisActiveDescription extends CustomerEditEvent {
   });
 }
 
+/// درخواست تکمیل بازدید برای مشتری و گروه بازدید مشخص.
 class TaskComplete extends CustomerEditEvent {
   final dynamic customerCode;
   final String? visitGroupId;
   TaskComplete(this.customerCode, {required this.visitGroupId});
 }
 
+/// داده‌های فرم توضیحات CRM را برای ثبت حمل می‌کند.
 class SendCRMCustomerDescription extends CustomerEditEvent {
   final dynamic customerCode;
   final String description;
@@ -61,6 +70,7 @@ class SendCRMCustomerDescription extends CustomerEditEvent {
   });
 }
 
+/// فهرست دسته‌های انتخاب‌شدهٔ مشتری را برای ثبت حمل می‌کند.
 class SendProductCategoryCustomer extends CustomerEditEvent {
   final dynamic customerCode;
   final List<String> selectedProducts;
@@ -72,6 +82,7 @@ class SendProductCategoryCustomer extends CustomerEditEvent {
   });
 }
 
+/// فیلدهای ویرایش‌شدهٔ مشتری و شناسه‌های لازم برای ثبت را حمل می‌کند.
 class SendEditCustomer extends CustomerEditEvent {
   final dynamic customerCode;
   final String? nationalCode;

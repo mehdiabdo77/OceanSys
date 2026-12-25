@@ -5,6 +5,7 @@ import 'package:ocean_sys/view/route_manager/bloc/route_bloc.dart';
 import 'package:ocean_sys/view/route_manager/bloc/route_event.dart';
 import 'package:ocean_sys/view/route_manager/widget/base_route_form.dart';
 
+/// فرم ثبت یک مسیر بازدید برای کاربر و تاریخ مشخص.
 class RouteAddPage extends StatefulWidget {
   const RouteAddPage({super.key});
 
@@ -12,6 +13,7 @@ class RouteAddPage extends StatefulWidget {
   State<RouteAddPage> createState() => _RouteAddPageState();
 }
 
+/// ورودی‌ها را نگه می‌دارد و پس از اعتبارسنجی، رویداد ثبت را به BLoC می‌فرستد.
 class _RouteAddPageState extends State<RouteAddPage> {
   final _formKey = GlobalKey<FormState>();
   final _routeController = TextEditingController();

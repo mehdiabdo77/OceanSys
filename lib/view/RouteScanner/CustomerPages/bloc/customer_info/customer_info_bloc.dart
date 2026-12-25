@@ -5,6 +5,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/cus
 import 'package:ocean_sys/data/repository/customer_info_repository.dart';
 import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 
+/// فهرست مشتریان اسکنر را بارگیری می‌کند و دادهٔ نشانگرهای نقشه را آماده می‌کند.
 class CustomerInfoBloc extends Bloc<CustomerInfoEvent, CustomerInfoState> {
   final CustomerInfoRepository repository;
 
@@ -12,6 +13,7 @@ class CustomerInfoBloc extends Bloc<CustomerInfoEvent, CustomerInfoState> {
     on<CustomerInfoFetchData>(_onFetchData);
   }
 
+  /// فهرست مشتریان را از مخزن می‌گیرد و نتیجهٔ بارگیری را به صفحه اعلام می‌کند.
   Future<void> _onFetchData(
     CustomerInfoFetchData event,
     Emitter<CustomerInfoState> emit,
@@ -25,6 +27,7 @@ class CustomerInfoBloc extends Bloc<CustomerInfoEvent, CustomerInfoState> {
     }
   }
 
+  /// از مشتریان دارای نشانی و مختصات قابل‌خواندن، فهرست نقاط نقشه را می‌سازد.
   List<Map<String, dynamic>> getPoints(List<CustomerInfoModel> customers) {
     List<Map<String, dynamic>> customerPoints = [];
     for (var i = 0; i < customers.length; i++) {
@@ -35,7 +38,7 @@ class CustomerInfoBloc extends Bloc<CustomerInfoEvent, CustomerInfoState> {
         final lat = double.tryParse(customer.latitude.toString());
         final lng = double.tryParse(customer.longitude.toString());
 
-        // Only add if both lat and lng are valid (not 0,0)
+        // هر دو مختصات باید به عدد تبدیل شوند و هیچ‌کدام صفر نباشند.
         if (lat != null && lng != null && lat != 0.0 && lng != 0.0) {
           customerPoints.add({
             'index': i,

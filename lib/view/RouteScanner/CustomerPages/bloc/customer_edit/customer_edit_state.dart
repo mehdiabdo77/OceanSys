@@ -1,3 +1,4 @@
+/// انتخاب‌های فعلی فرم‌های مشتری را تا زمان ثبت نگه می‌دارد.
 class CustomerEditState {
   final bool isCustomerVisit;
   final bool isOwnerInShop;
@@ -13,6 +14,7 @@ class CustomerEditState {
     this.selectedProducts = const [],
   });
 
+  /// وضعیت تازه‌ای می‌سازد و انتخاب‌هایی را که عوض نشده‌اند حفظ می‌کند.
   CustomerEditState copyWith({
     bool? isCustomerVisit,
     bool? isOwnerInShop,

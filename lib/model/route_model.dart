@@ -1,3 +1,4 @@
+/// اطلاعات لازم برای ثبت یا حذف مسیر بازدید یک کاربر را نگه می‌دارد.
 class RouteModel {
   final String route;
   final String area;

@@ -6,6 +6,7 @@ import 'package:ocean_sys/data/services/dio_service.dart';
 import 'package:ocean_sys/model/RouteScannerModel/scanner_report_model.dart';
 import 'package:ocean_sys/model/ScannerReports/scanner_monitor_model.dart';
 
+/// نشست گزارش و درخواست‌های فهرست، جزئیات، تاریخچه، عکس و پایش را مدیریت می‌کند.
 class ScannerReportRepository {
   final Dio _dio;
   String? _token;
@@ -16,14 +17,15 @@ class ScannerReportRepository {
   }) : _dio = dioService.dio,
        _token = sessionToken;
 
-  // مدیریت نشست
+  /// توکن نشست گزارش را در همین مخزن پاک می‌کند.
   void clearSession() {
     _token = null;
   }
 
+  /// نشان می‌دهد توکنی در مخزن هست؛ اعتبارش را سرور تعیین می‌کند.
   bool get hasSession => _token != null && _token!.isNotEmpty;
 
-  // ورود و دریافت توکن
+  /// با نام کاربری و رمز وارد می‌شود و توکن برگشتی را برای درخواست‌های بعد نگه می‌دارد.
   Future<void> signIn(
     String username,
     String password,
@@ -50,7 +52,7 @@ class ScannerReportRepository {
     }
   }
 
-  // بررسی دسترسی کاربر
+  /// از سرور می‌پرسد آیا نشست فعلی اجازهٔ دیدن گزارش‌ها را دارد.
   Future<void> checkAccess(CancelToken cancelToken) async {
     final response = await _get<Map<String, dynamic>>(
       ApiUrlConstant.scannerReportAccess,
@@ -62,7 +64,7 @@ class ScannerReportRepository {
     }
   }
 
-  // درخواست GET مشترک
+  /// درخواست GET را با توکن گزارش و امکان لغو می‌فرستد و پاسخ خالی را نمی‌پذیرد.
   Future<T> _get<T>(
     String url,
     CancelToken cancelToken, {
@@ -91,7 +93,7 @@ class ScannerReportRepository {
     return response.data as T;
   }
 
-  // دریافت لیست مشتریان
+  /// فهرست مشتریان گزارش را با فیلتر جست‌وجوی اختیاری می‌گیرد.
   Future<List<ScannerReportCustomer>> customers(
     String search, {
     required CancelToken cancelToken,
@@ -110,7 +112,7 @@ class ScannerReportRepository {
         .toList(growable: false);
   }
 
-  // دریافت جزئیات مشتری
+  /// جزئیات گزارش یک مشتری را با کد مشتری دریافت می‌کند.
   Future<ScannerReportDetail> detail(
     int code, {
     required CancelToken cancelToken,
@@ -123,7 +125,7 @@ class ScannerReportRepository {
     return ScannerReportDetail.fromJson(data);
   }
 
-  // دریافت تاریخچه مشتری
+  /// یک بخش از تاریخچه را می‌گیرد؛ شناسهٔ مرزی برای خواندن رکوردهای قدیمی‌تر است.
   Future<ScannerReportSlice<ScannerReportRecord>> history(
     int code,
     ScannerReportSection section, {
@@ -139,7 +141,7 @@ class ScannerReportRepository {
     return ScannerReportSlice.fromJson(data, ScannerReportRecord.fromJson);
   }
 
-  // دریافت لیست تصاویر مشتری
+  /// فهرست عکس‌ها را می‌گیرد؛ می‌توان آن را به یک پرسش‌نامه یا پیش‌نمایش محدود کرد.
   Future<ScannerReportSlice<ScannerReportPhoto>> photos(
     int code, {
     int? beforeId,
@@ -160,7 +162,7 @@ class ScannerReportRepository {
     return ScannerReportSlice.fromJson(data, ScannerReportPhoto.fromJson);
   }
 
-  // دریافت فایل تصویر
+  /// بایت‌های تصویر اصلی یا تصویر کوچک را از مسیر دارای احراز هویت می‌گیرد.
   Future<Uint8List> photo(
     int code,
     int photoId, {
@@ -177,7 +179,7 @@ class ScannerReportRepository {
     return bytes is Uint8List ? bytes : Uint8List.fromList(bytes);
   }
 
-  // دریافت نام کاربران
+  /// یک صفحه از نام کاربران را برای روز و جست‌وجوی انتخاب‌شده دریافت می‌کند.
   Future<ScannerMonitorPageData<String>> usernames(
     DateTime day,
     String search,
@@ -197,7 +199,7 @@ class ScannerReportRepository {
     return ScannerMonitorPageData.fromJson(data, (item) => item as String);
   }
 
-  // دریافت نقاط ثبت‌شده کاربران
+  /// یک صفحه از نقاط ثبت‌شدهٔ کاربر را برای تاریخ انتخاب‌شده می‌گیرد.
   Future<ScannerMonitorPageData<ScannerMonitorPoint>> points(
     DateTime day,
     String username,
@@ -216,7 +218,7 @@ class ScannerReportRepository {
     );
   }
 
-  // تبدیل تاریخ به فرمت ISO
+  /// تاریخ را بدون ساعت به قالب سال-ماه-روز مورد انتظار API تبدیل می‌کند.
   static String _isoDay(DateTime day) {
     final year = day.year.toString().padLeft(4, '0');
     final month = day.month.toString().padLeft(2, '0');
@@ -226,12 +228,12 @@ class ScannerReportRepository {
   }
 }
 
-// خطای نبود نشست
+/// خطایی که هنگام فرستادن درخواست گزارش بدون توکن رخ می‌دهد.
 class ScannerReportNoSession implements Exception {
   const ScannerReportNoSession();
 }
 
-// مدیریت پیام خطاها
+/// خطاهای نشست، شبکه و پاسخ سرور را به پیام مناسب صفحهٔ گزارش تبدیل می‌کند.
 String scannerReportError(Object error) {
   if (error is ScannerReportNoSession) {
     return 'ابتدا وارد حساب کاربری شوید.';

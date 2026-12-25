@@ -1,5 +1,6 @@
 import 'package:ocean_sys/data/api_constant.dart';
 
+/// تنظیمات نشانی سرور گزارش و کاشی‌های نقشه را از مقادیر زمان ساخت می‌گیرد.
 class ScannerReportConfig {
   ScannerReportConfig._();
 
@@ -13,6 +14,7 @@ class ScannerReportConfig {
     defaultValue: '© Google',
   );
 
+  /// فقط یک نشانی HTTPS معتبر و بدون اطلاعات ورود یا پارامتر می‌پذیرد.
   static Uri? get baseUrl {
     final value = Uri.tryParse(_configuredBase.trim());
     if (value == null ||
@@ -28,6 +30,7 @@ class ScannerReportConfig {
     );
   }
 
+  /// نشانی گزارش را با نشانی برنامه برای حالت استفاده از نشست مشترک مقایسه می‌کند.
   static bool get usesMarinaSession =>
       baseUrl?.toString() == '${ApiUrlConstant.baseUrl}/';
 }

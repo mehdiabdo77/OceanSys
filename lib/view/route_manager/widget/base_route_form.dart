@@ -8,6 +8,7 @@ import 'package:ocean_sys/view/route_manager/bloc/route_state.dart';
 import 'package:ocean_sys/view/route_manager/widget/dialog_persian_calendar.dart';
 import 'package:ocean_sys/view/route_manager/widget/dialog_search_user.dart';
 
+/// فیلدها، انتخاب تاریخ و انتخاب کاربر را برای فرم‌های ثبت و حذف مسیر به اشتراک می‌گذارد.
 class BaseRouteFormWidget extends StatelessWidget {
   final String title;
   final String submitButtonText;

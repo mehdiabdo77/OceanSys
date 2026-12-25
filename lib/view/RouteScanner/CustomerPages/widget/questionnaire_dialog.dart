@@ -9,6 +9,7 @@ import 'package:ocean_sys/model/RouteScannerModel/questionnaire_model.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_questionnaire/customer_questionnaire_cubit.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_questionnaire/customer_questionnaire_state.dart';
 
+/// فرم محاوره‌ای پرسش‌نامه را با Cubit باز می‌کند و تفاوت ثبت سرور و ذخیرهٔ آفلاین را اعلام می‌کند.
 Future<void> showQuestionnaireDialog(
   BuildContext context,
   CustomerInfoModel customer,
@@ -38,13 +39,20 @@ Future<void> showQuestionnaireDialog(
       ),
     ),
   );
-  if (saved == true && context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('پرسش‌نامه ثبت شد.')));
+  if (saved != null && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          saved
+              ? 'پرسش‌نامه ثبت شد.'
+              : 'پرسش‌نامه آفلاین ذخیره شد؛ موقعیت هنگام ارسال بررسی می‌شود.',
+        ),
+      ),
+    );
   }
 }
 
+/// فرم محاوره‌ای پرسش‌نامه برای یک مشتری و گروه بازدید مشخص، بدون بخش عکس.
 class _QuestionnaireDialog extends StatefulWidget {
   final int customerCode;
   final String visitGroupId;
@@ -58,6 +66,7 @@ class _QuestionnaireDialog extends StatefulWidget {
   State<_QuestionnaireDialog> createState() => _QuestionnaireDialogState();
 }
 
+/// متن‌ها و گزینه‌های فرم را نگه می‌دارد و از وضعیت Cubit برای نمایش نتیجه استفاده می‌کند.
 class _QuestionnaireDialogState extends State<_QuestionnaireDialog> {
   final _formKey = GlobalKey<FormState>();
   final _storeType = TextEditingController();
@@ -82,6 +91,7 @@ class _QuestionnaireDialogState extends State<_QuestionnaireDialog> {
     super.dispose();
   }
 
+  /// پاسخ‌های معتبر را به مدل درخواست تبدیل می‌کند و ثبت را به Cubit می‌سپارد.
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
@@ -110,6 +120,8 @@ class _QuestionnaireDialogState extends State<_QuestionnaireDialog> {
       listener: (context, state) {
         if (state.status == CustomerQuestionnaireStatus.saved) {
           Navigator.of(context).pop(true);
+        } else if (state.status == CustomerQuestionnaireStatus.queued) {
+          Navigator.of(context).pop(false);
         }
       },
       builder: (context, state) {

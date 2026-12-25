@@ -1,3 +1,4 @@
+/// اطلاعات خلاصهٔ مشتری برای نمایش در فهرست گزارش‌ها.
 class ScannerReportCustomer {
   final int code;
   final String name;
@@ -23,6 +24,7 @@ class ScannerReportCustomer {
       : 'مشتری $code';
 }
 
+/// پروندهٔ مشتری شامل مشخصات و، در صورت وجود، آخرین ویرایش و غیرفعال‌سازی.
 class ScannerReportDetail {
   final ScannerReportCustomer customer;
   final Map<String, dynamic> fields;
@@ -42,17 +44,38 @@ class ScannerReportDetail {
           : ScannerReportEdit.fromJson(json['edit'] as Map<String, dynamic>);
 }
 
+/// عرض و طول جغرافیایی محل ثبت فرم و زمان اختیاری دریافت موقعیت.
+class ScannerReportFormPoint {
+  final double latitude;
+  final double longitude;
+  final DateTime? capturedAt;
+
+  ScannerReportFormPoint.fromJson(Map<String, dynamic> json)
+    : latitude = (json['latitude'] as num).toDouble(),
+      longitude = (json['longitude'] as num).toDouble(),
+      capturedAt = DateTime.tryParse(json['captured_at']?.toString() ?? '');
+}
+
+/// فیلدهای مشترک ثبت فرم: زمان، ثبت‌کننده، گروه بازدید و موقعیت احتمالی.
 class ScannerReportSubmission {
   final DateTime? createdAt;
   final String? submittedBy;
   final String? visitGroupId;
+  final ScannerReportFormPoint? mapPoint;
 
   ScannerReportSubmission.fromJson(Map<String, dynamic> json)
     : createdAt = DateTime.tryParse(json['created_at']?.toString() ?? ''),
       submittedBy = json['submitted_by'] as String?,
-      visitGroupId = json['visit_group_id'] as String?;
+      visitGroupId = json['visit_group_id'] as String?,
+      mapPoint = switch (json['map_point']) {
+        final Map<String, dynamic> point => ScannerReportFormPoint.fromJson(
+          point,
+        ),
+        _ => null,
+      };
 }
 
+/// دلیل و توضیح غیرفعال‌سازی مشتری را کنار اطلاعات ثبت فرم نگه می‌دارد.
 class ScannerReportDeactivation extends ScannerReportSubmission {
   final String reason;
   final String? description;
@@ -63,16 +86,21 @@ class ScannerReportDeactivation extends ScannerReportSubmission {
       super.fromJson();
 }
 
+/// فهرست فیلدهای تغییرکرده در یک ویرایش و اطلاعات ثبت همان ویرایش.
 class ScannerReportEdit extends ScannerReportSubmission {
   final List<ScannerReportEditedField> changes;
 
   ScannerReportEdit.fromJson(super.json)
     : changes = (json['changes'] as List<dynamic>)
-          .map((item) => ScannerReportEditedField.fromJson(item as Map<String, dynamic>))
+          .map(
+            (item) =>
+                ScannerReportEditedField.fromJson(item as Map<String, dynamic>),
+          )
           .toList(growable: false),
       super.fromJson();
 }
 
+/// یک فیلد تغییرکرده به‌همراه مقدار قبلی و مقدار ثبت‌شده.
 class ScannerReportEditedField {
   final String field;
   final String? originalValue;
@@ -85,8 +113,10 @@ class ScannerReportEditedField {
 }
 
 // The enum names match the API's history section paths and item kinds.
+/// بخش‌های قابل دریافت از تاریخچهٔ گزارش مشتری.
 enum ScannerReportSection { products, crm, questionnaires, visits }
 
+/// یک ردیف تاریخچه شامل شناسه، بخش گزارش، فیلدها و اطلاعات ثبت.
 class ScannerReportRecord extends ScannerReportSubmission {
   final int id;
   final ScannerReportSection section;
@@ -99,6 +129,7 @@ class ScannerReportRecord extends ScannerReportSubmission {
       super.fromJson();
 }
 
+/// مشخصات عکس بازدید برای نمایش در گزارش؛ خود فایل جداگانه دریافت می‌شود.
 class ScannerReportPhoto {
   final int id;
   final int? questionnaireId;
@@ -114,6 +145,7 @@ class ScannerReportPhoto {
       uploader = json['uploader_name'] as String;
 }
 
+/// یک صفحه از نتایج گزارش و شناسهٔ مرزی لازم برای گرفتن رکوردهای قدیمی‌تر.
 class ScannerReportSlice<T> {
   final List<T> items;
   final int? nextBeforeId;

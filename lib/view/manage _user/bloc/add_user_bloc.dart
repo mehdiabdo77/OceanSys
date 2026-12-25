@@ -6,6 +6,7 @@ import 'package:ocean_sys/model/role_model.dart';
 part 'add_user_event.dart';
 part 'add_user_state.dart';
 
+/// گزینه‌های نقش و ثبت کاربر جدید را برای صفحهٔ ساخت حساب مدیریت می‌کند.
 class AddUserBloc extends Bloc<AddUserEvent, AddUserState> {
   final UserRepository userRepository;
   final PermissionRepository permissionRepository;
@@ -20,6 +21,7 @@ class AddUserBloc extends Bloc<AddUserEvent, AddUserState> {
     on<SubmitAddUserEvent>(_onSubmitAddUser);
   }
 
+  /// نقش‌ها را برای انتخاب در فرم از مخزن می‌گیرد یا خطای دریافت را اعلام می‌کند.
   Future<void> _onFetchRoles(
     FetchRolesEvent event,
     Emitter<AddUserState> emit,
@@ -38,6 +40,7 @@ class AddUserBloc extends Bloc<AddUserEvent, AddUserState> {
     }
   }
 
+  /// اطلاعات فرم را برای ساخت حساب می‌فرستد و نتیجهٔ ثبت را اعلام می‌کند.
   Future<void> _onSubmitAddUser(
     SubmitAddUserEvent event,
     Emitter<AddUserState> emit,

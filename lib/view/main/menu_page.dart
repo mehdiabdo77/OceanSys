@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/constans/permission_constans.dart';
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/data/storage/app_storage.dart';
-import 'package:ocean_sys/cubit/user/user_bloc.dart';
-import 'package:ocean_sys/cubit/user/user_state.dart';
-import 'package:ocean_sys/data/api_constant.dart';
+import 'package:ocean_sys/view/main/bloc/user_bloc.dart';
+import 'package:ocean_sys/view/main/bloc/user_state.dart';
 import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
 import 'package:ocean_sys/gen/assets.gen.dart';
 import 'package:ocean_sys/data/repository/customer_repository.dart';
@@ -22,6 +22,7 @@ import 'package:ocean_sys/view/permissions/permissions_page.dart';
 import 'package:ocean_sys/view/permissions/cubit/permission_cubit.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
+/// منوی اصلی که بخش‌های برنامه را بر اساس مجوزهای کاربر نشان می‌دهد.
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
 
@@ -29,6 +30,7 @@ class MenuPage extends StatefulWidget {
   State<MenuPage> createState() => _MenuPageState();
 }
 
+/// بارگیری حساب را شروع می‌کند و فعال بودن ارسال دوره‌ای موقعیت را بر اساس مجوزها تعیین می‌کند.
 class _MenuPageState extends State<MenuPage> {
   @override
   void initState() {
@@ -40,6 +42,7 @@ class _MenuPageState extends State<MenuPage> {
   Widget build(BuildContext context) {
     // final cubit = context.read<ScannerAccessCubit>();
     return Scaffold(
+      backgroundColor: SolidColors.homepage,
       appBar: AppBar(title: Text("Menu", style: MyTextStyle.appBarStyle)),
       body: BlocListener<UserBloc, UserState>(
         listener: (context, state) {

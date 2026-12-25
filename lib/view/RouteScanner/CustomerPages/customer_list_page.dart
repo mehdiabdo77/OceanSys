@@ -10,6 +10,7 @@ import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync
 import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync_state.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/customer_page.dart';
 
+/// فهرست مشتریان مسیر بازدید اسکنر را نمایش می‌دهد.
 class CustomerListPage extends StatefulWidget {
   const CustomerListPage({super.key});
 
@@ -17,6 +18,7 @@ class CustomerListPage extends StatefulWidget {
   State<CustomerListPage> createState() => _CustomerListPageState();
 }
 
+/// در شروع، بارگیری مشتریان را به BLoC می‌سپارد و فهرست را از روی وضعیت آن می‌سازد.
 class _CustomerListPageState extends State<CustomerListPage> {
   @override
   void initState() {

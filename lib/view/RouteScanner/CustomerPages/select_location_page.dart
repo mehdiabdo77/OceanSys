@@ -26,6 +26,7 @@ class SelectLocationPage extends StatefulWidget {
   State<SelectLocationPage> createState() => _SelectLocationPageState();
 }
 
+/// نقطهٔ انتخابی، موقعیت گوشی و جابه‌جایی دستی نقشه را مستقل از هم مدیریت می‌کند.
 class _SelectLocationPageState extends State<SelectLocationPage> {
   final MapController _mapController = MapController();
 

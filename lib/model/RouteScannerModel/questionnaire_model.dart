@@ -1,3 +1,4 @@
+/// یک گزینهٔ قابل انتخاب در پرسش‌نامه با شناسهٔ سرور و نام نمایشی.
 class QuestionnaireOption {
   final int id;
   final String name;
@@ -12,6 +13,7 @@ class QuestionnaireOption {
   }
 }
 
+/// فهرست گزینه‌های نوع مالکیت، نوع موقعیت، تردد مشتری و ظرفیت فروش.
 class QuestionnaireOptions {
   final List<QuestionnaireOption> ownershipTypes;
   final List<QuestionnaireOption> locationTypes;
@@ -42,6 +44,7 @@ class QuestionnaireOptions {
   }
 }
 
+/// پاسخ‌های پرسش‌نامه، کد مشتری و شناسهٔ گروه بازدید را برای ارسال نگه می‌دارد.
 class QuestionnaireRequest {
   final int customerCode;
   final String visitGroupId;

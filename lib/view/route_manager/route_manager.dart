@@ -4,6 +4,7 @@ import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/view/route_manager/route_add.dart';
 import 'package:ocean_sys/view/route_manager/route_delet.dart';
 
+/// منوی مدیریت مسیر که کاربر را به فرم افزودن یا حذف مسیر می‌برد.
 class RouteManager extends StatelessWidget {
   const RouteManager({super.key});
 

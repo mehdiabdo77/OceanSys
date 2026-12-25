@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 
+/// تزئینات مشترک ویجت‌ها را برای استفاده در فرم‌ها و صفحه‌ها نگه می‌دارد.
 class MyDecorations {
   MyDecorations._();
 
@@ -8,7 +9,7 @@ class MyDecorations {
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(12),
     ),
-    backgroundColor: SolidColors.bootomColor,
+    backgroundColor: SolidColors.primaryColor,
     foregroundColor: Colors.white,
     elevation: 2,
     minimumSize: const Size(140, 50),

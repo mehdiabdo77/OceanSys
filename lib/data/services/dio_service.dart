@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'dart:io';
 
+/// درخواست‌های HTTP برنامه را با تنظیمات مشترک Dio اجرا می‌کند.
 class DioService {
   Dio dio = Dio(
     BaseOptions(
@@ -12,8 +13,9 @@ class DioService {
     ),
   );
 
+  /// خطای Dio را به پاسخ قابل بررسی برای مخزن‌ها تبدیل می‌کند.
   Response _handleError(DioError err) {
-    // وقتی اینترنتم قطع است
+    // قطع اتصال شبکه با کد داخلی صفر مشخص می‌شود.
     if (err.type == DioExceptionType.unknown && err.error is SocketException) {
       return Response(
         requestOptions: err.requestOptions,
@@ -22,7 +24,7 @@ class DioService {
       );
     }
 
-    // مشکلات ارور سرور
+    // اگر سرور پاسخ داده باشد، کد و بدنهٔ خطا را حفظ می‌کنیم.
     return Response(
       requestOptions: err.requestOptions,
       statusCode: err.response?.statusCode ?? -1,
@@ -33,6 +35,7 @@ class DioService {
     );
   }
 
+  /// درخواست خواندن داده را با تنظیمات اختیاری فراخواننده می‌فرستد.
   Future<dynamic> getMetode(String url, {Options? options}) async {
     debugPrint(url);
     return await dio
@@ -58,6 +61,7 @@ class DioService {
         });
   }
 
+  /// فیلدها را به دادهٔ فرم تبدیل می‌کند و با POST می‌فرستد.
   Future<dynamic> postMetode(
     Map<String, dynamic> map,
     String url, {
@@ -89,7 +93,7 @@ class DioService {
         });
   }
 
-  /// ارسال به صورت JSON
+  /// بدنهٔ JSON را با POST به مسیر داده‌شده می‌فرستد.
   Future<dynamic> postJson(
     Map<String, dynamic> map,
     String url, {
@@ -120,7 +124,7 @@ class DioService {
         });
   }
 
-  /// ارسال PUT به صورت JSON
+  /// فهرست تغییرات را با بدنهٔ JSON و درخواست PUT می‌فرستد.
   Future<dynamic> putJson(
     List<dynamic> data,
     String url, {
@@ -151,7 +155,7 @@ class DioService {
         });
   }
 
-  /// ارسال PATCH به صورت JSON
+  /// تغییر بخشی از یک رکورد را با PATCH و پارامترهای نشانی می‌فرستد.
   Future<dynamic> patchJson(
     String url, {
     Map<String, dynamic>? queryParameters,
@@ -183,6 +187,7 @@ class DioService {
   }
 }
 
+/// کد HTTP شناخته‌شده را به پیام کوتاه فارسی تبدیل می‌کند.
 String _getErrorMessage(int? statusCode) {
   switch (statusCode) {
     case 400:

@@ -6,6 +6,7 @@ import 'package:ocean_sys/view/auth/cubit/login_cubit.dart';
 import 'package:ocean_sys/view/auth/cubit/login_state.dart';
 import 'package:ocean_sys/view/auth/login_page.dart';
 
+/// صفحهٔ کوتاه آغاز برنامه که پیش از فرم ورود نمایش داده می‌شود.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -13,6 +14,7 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
+/// زمان رفتن به صفحهٔ ورود و نمایش پیام خطا در صفحهٔ آغاز را مدیریت می‌کند.
 class _SplashScreenState extends State<SplashScreen> {
   bool _loading = true;
   bool _error = false;

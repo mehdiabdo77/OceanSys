@@ -1,48 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
+/// پالت رنگی مشترکی که تم و ویجت‌ها از آن استفاده می‌کنند.
 class SolidColors {
   SolidColors._();
-  static const Color homepage = Color(0xFFF8F9FA);
-  static const Color whitecolor = Colors.white;
-  static const Color greycolor = Colors.grey;
-  static const Color posterTitel = Colors.white;
-  static const Color primaryColor = Color(0xFF2563EB);
-  static const Color secondaryColor = Color(0xFF7C3AED);
-  static const Color accentColor = Color(0xFF10B981);
-  static const Color bottomNav = Colors.white;
-  static const Color appBorColor = Colors.white;
-  static const Color listCustomerColor = Colors.white;
-  static const Color bootomColor = Color(0xFF2563EB);
-  static const Color iconmain = Color(0xFF2563EB);
 
-  static const Color pointVisitColor = Color(0xFF10B981);
-  static const Color listVisitColor = Color(0xFF10B981);
+  // Brand and surfaces.
+  static const primaryColor = Color(0xFF1766B3);
+  static const secondaryColor = Color(0xFF0B3D91);
+  static const homepage = Color(0xFFF4F7FB);
+  static const whitecolor = Colors.white;
+  static const appBorColor = whitecolor;
+  static const greycolor = Colors.grey;
 
-  static const Color pointNoVisitColor = Color(0xFFEF4444);
-  static const Color listNoVisitColor = Color(0xFFEF4444);
+  // Text roles for the light theme.
+  static const ink = Color(0xFF18283B);
+  static const mutedInk = Color(0xFF526277);
 
-  static const Color pointNoSendEndJab = Color(0xFFF59E0B);
-  static const Color listNoSendEndJab = Color(0xFFF59E0B);
-}
-
-class GradientColors {
-  static const List<Color> bottomNav = [
-    Color(0xFF2563EB),
-    Color(0xFF7C3AED),
-  ];
-
-  static const List<Color> singleAppbarGradiant = [
-    Color(0xFF2563EB),
-    Color(0xFF7C3AED),
-  ];
-
-  static const List<Color> blogPost = [
-    Color.fromARGB(255, 0, 0, 0),
-    Color.fromARGB(0, 0, 0, 0),
-  ];
-
-  static const List<Color> bottomNavBackground = [
-    Color.fromARGB(0, 255, 255, 255),
-    Color.fromARGB(255, 255, 255, 255),
-  ];
+  // Visit and form status colors. Keep the states visually distinct.
+  static const accentColor = Color(0xFF087A55);
+  static const pointVisitColor = Color(0xFF10B981);
+  static const pointNoVisitColor = Color(0xFFEF4444);
+  static const pointNoSendEndJab = Color(0xFFF59E0B);
 }

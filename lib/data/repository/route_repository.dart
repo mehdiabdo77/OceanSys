@@ -6,10 +6,12 @@ import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 import 'package:ocean_sys/model/route_model.dart';
 
+/// عملیات ثبت و حذف مسیر بازدید را به API مدیریت مسیر می‌فرستد.
 class RouteRepository {
   final DioService _dioService = DioService();
   final _storage = AppStorage.instance;
 
+  /// مسیر را به JSON تبدیل و برای ثبت ارسال می‌کند؛ نتیجه را هم به کاربر نشان می‌دهد.
   Future<bool> setRoute(RouteModel routeModel) async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -47,6 +49,7 @@ class RouteRepository {
     }
   }
 
+  /// شناسه‌های مسیر را در بدنهٔ درخواست حذف می‌فرستد و نتیجه را اعلام می‌کند.
   Future<bool> deleteRoute(RouteModel routeModel) async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -61,7 +64,7 @@ class RouteRepository {
         method: 'DELETE',
       );
 
-      // Using dio directly for DELETE with data body
+      // API برای حذف هم بدنه می‌خواهد؛ برای این درخواست مستقیماً از Dio استفاده می‌کنیم.
       final response = await _dioService.dio.delete(
         ApiUrlConstant.deleteRoute,
         data: routeModel.toJson(),

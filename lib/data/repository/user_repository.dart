@@ -6,10 +6,12 @@ import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
 
+/// دریافت اطلاعات حساب‌ها، ساخت کاربر و تغییر وضعیت کاربر را از طریق API انجام می‌دهد.
 class UserRepository {
   final DioService _dioService = DioService();
   final _storage = AppStorage.instance;
 
+  /// مشخصات و مجوزهای کاربری را می‌خواند که توکن فعلی متعلق به اوست.
   Future<UserModel?> getUserData() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -38,6 +40,7 @@ class UserRepository {
     }
   }
 
+  /// اطلاعات حساب جدید را می‌فرستد و نتیجه را به شکل موفقیت و پیام برمی‌گرداند.
   Future<Map<String, dynamic>?> registerUser({
     required String username,
     required String firstName,
@@ -100,6 +103,7 @@ class UserRepository {
     }
   }
 
+  /// فهرست کاربران را می‌گیرد؛ در صورت نبود توکن یا خطا، فهرست خالی می‌دهد.
   Future<List<UserModel>> getAllUsers() async {
     try {
       final token = _storage.read(StorageKey.token);
@@ -127,6 +131,7 @@ class UserRepository {
     }
   }
 
+  /// با نام کاربری مشخص، حساب را فعال یا غیرفعال می‌کند و پیام نتیجه را می‌دهد.
   Future<Map<String, dynamic>?> updateUserStatus({
     required String username,
     required bool isActive,

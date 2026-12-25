@@ -4,6 +4,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/customer_edit_event.dart';
 import 'package:ocean_sys/data/repository/customer_repository.dart';
 
+/// انتخاب‌ها و ورودی فرم‌های مشتری را مدیریت می‌کند و ثبت آن‌ها را به مخزن می‌سپارد.
 class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
   final CustomerRepository repository;
 
@@ -33,6 +34,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     on<SendEditCustomer>(_onSendEditCustomer);
   }
 
+  /// مشخص می‌کند مراجعه به مشتری انجام شده است یا نه.
   void _onToggleCustomerVisit(
     ToggleCustomerVisit event,
     Emitter<CustomerEditState> emit,
@@ -40,6 +42,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     emit(state.copyWith(isCustomerVisit: event.value));
   }
 
+  /// وضعیت حضور صاحب فروشگاه را در فرم تغییر می‌دهد.
   void _onToggleOwnerInShop(
     ToggleOwnerInShop event,
     Emitter<CustomerEditState> emit,
@@ -47,6 +50,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     emit(state.copyWith(isOwnerInShop: event.value));
   }
 
+  /// وضعیت همکاری مشتری را در فرم تغییر می‌دهد.
   void _onToggleCooperation(
     ToggleCooperation event,
     Emitter<CustomerEditState> emit,
@@ -54,6 +58,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     emit(state.copyWith(isCooperation: event.value));
   }
 
+  /// دلیل انتخاب‌شده برای غیرفعال‌سازی را در فرم نگه می‌دارد.
   void _onSelectDisActive(
     SelectDisActive event,
     Emitter<CustomerEditState> emit,
@@ -61,6 +66,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     emit(state.copyWith(selectedDisActive: event.value));
   }
 
+  /// دستهٔ محصول را به فهرست انتخاب‌ها اضافه می‌کند یا از آن برمی‌دارد.
   void _onToggleProduct(
     ToggleProduct event,
     Emitter<CustomerEditState> emit,
@@ -74,6 +80,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     emit(state.copyWith(selectedProducts: products));
   }
 
+  /// دلیل و توضیح غیرفعال‌سازی را برای ثبت به مخزن تحویل می‌دهد.
   Future<void> _onSendDisActiveDescription(
     SendDisActiveDescription event,
     Emitter<CustomerEditState> emit,
@@ -86,6 +93,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     );
   }
 
+  /// فقط ثبت تکمیل بازدید را به مخزن می‌سپارد؛ این رویداد فرمِ نیازمند GPS نیست.
   Future<void> _onTaskComplete(
     TaskComplete event,
     Emitter<CustomerEditState> emit,
@@ -96,6 +104,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     );
   }
 
+  /// توضیح CRM و انتخاب‌های فرم را برای ثبت به مخزن تحویل می‌دهد.
   Future<void> _onSendCRMCustomerDescription(
     SendCRMCustomerDescription event,
     Emitter<CustomerEditState> emit,
@@ -110,6 +119,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     );
   }
 
+  /// فهرست دسته‌های انتخاب‌شده را برای ثبت به مخزن تحویل می‌دهد.
   Future<void> _onSendProductCategoryCustomer(
     SendProductCategoryCustomer event,
     Emitter<CustomerEditState> emit,
@@ -121,6 +131,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     );
   }
 
+  /// فیلدهای ویرایش‌شده را همراه کد مشتری و گروه بازدید به مخزن می‌سپارد.
   Future<void> _onSendEditCustomer(
     SendEditCustomer event,
     Emitter<CustomerEditState> emit,
@@ -141,6 +152,7 @@ class CustomerEditBloc extends Bloc<CustomerEditEvent, CustomerEditState> {
     );
   }
 
+  /// پیش از بستن بلوک، کنترلرهای فیلدهای متنی را آزاد می‌کند.
   @override
   Future<void> close() {
     nationalCode.dispose();

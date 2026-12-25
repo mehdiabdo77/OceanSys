@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 final appScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
+/// پس از آماده شدن فریم، پیام را از طریق پیام‌رسان سراسری برنامه نشان می‌دهد.
 void showAppSnackBar(
   String title,
   String message, {
@@ -10,7 +11,7 @@ void showAppSnackBar(
   Color? borderColor,
   double borderWidth = 1,
 }) {
-  // Calls can come from repositories or from listeners during a navigation.
+  // هنگام ناوبری هم ممکن است یک مخزن یا شنونده درخواست نمایش پیام بدهد.
   final binding = WidgetsBinding.instance;
   binding.addPostFrameCallback((_) {
     appScaffoldMessengerKey.currentState?.showSnackBar(

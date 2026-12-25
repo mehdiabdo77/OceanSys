@@ -1,3 +1,4 @@
+/// کد مجوزهای شناخته‌شده در برنامه را مطابق مقادیر API نگه می‌دارد.
 class PermissionConstans {
   PermissionConstans._();
 

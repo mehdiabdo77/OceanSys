@@ -11,6 +11,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_state.dart';
 import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync_event.dart';
 
+/// نوار بالای پرونده با دو عملیات مستقل: تکمیل بازدید و اصلاح مختصات مشتری.
 AppBar customAppBar(BuildContext context, int? index) {
   return AppBar(
     elevation: 0,
@@ -28,6 +29,7 @@ AppBar customAppBar(BuildContext context, int? index) {
                       .length) {
             final customer =
                 (customerInfoBloc.state as CustomerInfoLoaded).customers[index];
+            // تکمیل بازدید فقط وضعیت آن را تغییر می‌دهد و مختصاتی نمی‌فرستد.
             customerEditBloc.add(
               TaskComplete(
                 customer.customerCode.toString(),
@@ -55,7 +57,7 @@ AppBar customAppBar(BuildContext context, int? index) {
             final customer =
                 (customerInfoBloc.state as CustomerInfoLoaded).customers[index];
 
-            // موقعیت شروع: موقعیت فعلی گوشی، و در نبود آن موقعیت ثبت‌شده مشتری
+            // نقشه از GPS شروع می‌شود؛ اگر در دسترس نباشد، از مختصات مشتری یا مرکز پیش‌فرض استفاده می‌کند.
             final locationState = locationSyncBloc.state;
             final gpsLat = locationState.lat;
             final gpsLong = locationState.long;

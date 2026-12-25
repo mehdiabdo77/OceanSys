@@ -1,3 +1,4 @@
+/// کد مشتری، دلیل و توضیح غیرفعال‌سازی را برای ارسال به API نگه می‌دارد.
 class DisactiveCustomerRequest {
   final String customerCode;
   final String reason;

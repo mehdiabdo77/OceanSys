@@ -3,6 +3,7 @@ import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+/// مشخصات و راه‌های تماس مشتری را در صفحهٔ بازدید نمایش می‌دهد.
 class CustomerInfo extends StatelessWidget {
   const CustomerInfo({super.key, required this.customer});
 

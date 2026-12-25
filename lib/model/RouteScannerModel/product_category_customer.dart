@@ -1,3 +1,4 @@
+/// کد مشتری و دسته‌های محصول انتخاب‌شده را برای ثبت نگه می‌دارد.
 class ProductCategoryCustomer {
   final String customerCode;
   final List<String> sku;

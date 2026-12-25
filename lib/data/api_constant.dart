@@ -1,9 +1,11 @@
 import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/storage/app_storage.dart';
 
+/// نشانی‌های API را با استفاده از سرور انتخاب‌شده در تنظیمات می‌سازد.
 class ApiUrlConstant {
   ApiUrlConstant._();
 
+  /// نشانی ذخیره‌شده یا پیش‌فرض سرور را با یک اسلش پایانی برمی‌گرداند.
   static String get baseUrl {
     final saved = AppStorage.instance.read(StorageKey.serverAddress)?.trim();
     if (saved == null || saved.isEmpty) return 'http://192.168.1.2:8282/';
@@ -30,10 +32,13 @@ class ApiUrlConstant {
       '${baseUrl}questionnaire/with-photos';
   static String get scannerReportCustomers =>
       '${baseUrl}scanner-report/customers';
+  /// نشانی جزئیات گزارش مشتری را از روی کد او می‌سازد.
   static String scannerReportCustomer(int code) =>
       '$scannerReportCustomers/$code';
+  /// نشانی فهرست عکس‌های مشتری را می‌سازد.
   static String scannerReportPhotos(int code) =>
       '${scannerReportCustomer(code)}/photos';
+  /// نشانی دریافت فایل یکی از عکس‌های مشتری را می‌سازد.
   static String scannerReportPhoto(int code, int photoId) =>
       '${scannerReportPhotos(code)}/$photoId/content';
   static String get latAndLong => '${baseUrl}point';
@@ -45,17 +50,19 @@ class ApiUrlConstant {
   static String get getAllRolesPermissions =>
       '${baseUrl}get_all_roles_permissions';
 
+  /// نشانی تغییر وضعیت حساب را برای نام کاربری مشخص می‌سازد.
   static String updateUserStatus(String username) => '$baseUrl$username/status';
 
-  // Scanner Report
+  // مسیرهای ورود و دسترسی گزارش اسکنر
   static String get scannerReportToken => login;
 
   static String get scannerReportAccess => '${baseUrl}scanner-report/access';
 
+  /// نشانی تاریخچهٔ بخش مشخصی از گزارش مشتری را می‌سازد.
   static String scannerReportHistory(int code, String section) =>
       '${scannerReportCustomer(code)}/history/$section';
 
-  // Scanner Monitor
+  // مسیرهای پایش نقاط ثبت‌شدهٔ کاربران
   static String get scannerMonitorUsernames =>
       '${baseUrl}scanner-report/monitor/usernames';
 

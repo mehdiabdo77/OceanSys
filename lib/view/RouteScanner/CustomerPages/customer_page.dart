@@ -15,6 +15,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/detect_product_
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/questionnaire_page.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/widget/send_disactive.dart';
 
+/// صفحهٔ مشخصات یک مشتری و نقطهٔ ورود به فرم‌ها و عملیات بازدید او.
 class CustomerPage extends StatefulWidget {
   final int? index;
 
@@ -24,6 +25,7 @@ class CustomerPage extends StatefulWidget {
   State<CustomerPage> createState() => _CustomerPageState();
 }
 
+/// مشتری انتخاب‌شده را از وضعیت فهرست می‌خواند و جزئیات و دکمه‌های مرتبط را می‌سازد.
 class _CustomerPageState extends State<CustomerPage> {
   @override
   Widget build(BuildContext context) {

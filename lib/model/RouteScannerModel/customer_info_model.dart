@@ -1,3 +1,4 @@
+/// مشخصات مشتری و وضعیت بازدید را از پاسخ API برای فهرست و فرم‌های اسکنر آماده می‌کند.
 class CustomerInfoModel {
   dynamic customerCode; // int
   dynamic customerName; // str

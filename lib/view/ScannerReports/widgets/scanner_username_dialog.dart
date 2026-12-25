@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
 import 'package:ocean_sys/view/ScannerReports/cubit/scanner_page_cubit.dart';
 
+/// گفت‌وگوی جست‌وجو و انتخاب نام کاربری برای صفحهٔ پایش اسکنر.
 class ScannerUsernameDialog extends StatelessWidget {
   final ValueChanged<String> onSelected;
   const ScannerUsernameDialog({super.key, required this.onSelected});

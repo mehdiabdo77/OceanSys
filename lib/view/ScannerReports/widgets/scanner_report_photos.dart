@@ -1,5 +1,6 @@
 part of '../scanner_report_page.dart';
 
+/// فهرست عکس‌های بازدید را از مخزن گزارش می‌گیرد و به‌شکل پیش‌نمایش یا گالری نشان می‌دهد.
 class _CustomerPhotos extends StatelessWidget {
   final ScannerReportRepository repository;
   final int code;
@@ -68,6 +69,7 @@ class _CustomerPhotos extends StatelessWidget {
   }
 }
 
+/// کارت عکس شامل تصویر کوچک و، در نمای کامل، اطلاعات ثبت و دکمهٔ باز کردن عکس.
 class _PhotoTile extends StatelessWidget {
   final ScannerReportPhoto photo;
   final Future<Uint8List> Function(CancelToken token) loadThumbnail;
@@ -145,6 +147,7 @@ class _PhotoTile extends StatelessWidget {
   }
 }
 
+/// صفحهٔ نمایش عکس اصلی یک بازدید با امکان بزرگ‌نمایی.
 class _ReportPhotoViewer extends StatefulWidget {
   final ScannerReportRepository repository;
   final int code;
@@ -156,6 +159,7 @@ class _ReportPhotoViewer extends StatefulWidget {
   State<_ReportPhotoViewer> createState() => _ReportPhotoViewerState();
 }
 
+/// کنترل جابه‌جایی و بزرگ‌نمایی عکس را در صفحهٔ نمایش مدیریت می‌کند.
 class _ReportPhotoViewerState extends State<_ReportPhotoViewer> {
   final _transform = TransformationController();
   static const _maxScale = 5.0;
@@ -186,7 +190,7 @@ class _ReportPhotoViewerState extends State<_ReportPhotoViewer> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('عکس بازدید', style: TextStyle(color: Colors.white))),
+        appBar: AppBar(title: const Text('عکس بازدید')),
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -267,6 +271,7 @@ class _ReportPhotoViewerState extends State<_ReportPhotoViewer> {
   }
 }
 
+/// تصویری که داده‌اش از یک درخواست احراز هویت‌شده بارگیری می‌شود.
 class _ProtectedReportImage extends StatefulWidget {
   final Future<Uint8List> Function(CancelToken token) fetch;
   final Widget Function(MemoryImage image) builder;
@@ -278,6 +283,7 @@ class _ProtectedReportImage extends StatefulWidget {
   State<_ProtectedReportImage> createState() => _ProtectedReportImageState();
 }
 
+/// دریافت، لغو و تلاش مجدد برای بارگیری تصویر و وضعیت نمایش آن را مدیریت می‌کند.
 class _ProtectedReportImageState extends State<_ProtectedReportImage> {
   CancelToken? _request;
   MemoryImage? _image;
@@ -289,6 +295,7 @@ class _ProtectedReportImageState extends State<_ProtectedReportImage> {
     _load();
   }
 
+  /// بایت‌های تصویر را می‌گیرد و نتیجهٔ درخواست لغوشده یا ویجت بسته‌شده را نادیده می‌گیرد.
   Future<void> _load() async {
     _request?.cancel();
     final request = _request = CancelToken();

@@ -1,3 +1,4 @@
+/// یک مجوز موجود در فهرست تنظیمات دسترسی.
 class PermissionListModel {
   int? id;
   String? code;

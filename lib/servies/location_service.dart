@@ -7,9 +7,11 @@ import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/model/point_model.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 
+/// مدل موقعیت آماده را از طریق API نقطه ثبت می‌کند؛ خودش GPS نمی‌خواند.
 class LocationService {
   final storage = AppStorage.instance;
 
+  /// مختصات ورودی را با توکن می‌فرستد و نتیجه را به کاربر اعلام می‌کند.
   Future<void> sendUserLocation(LatAndlongModel payload) async {
     final token = storage.read(StorageKey.token);
     try {

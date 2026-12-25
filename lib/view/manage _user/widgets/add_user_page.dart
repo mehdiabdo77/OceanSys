@@ -8,6 +8,7 @@ import 'package:ocean_sys/data/repository/permission_repository.dart';
 import 'package:ocean_sys/data/repository/user_repository.dart';
 import 'package:ocean_sys/view/manage%20_user/bloc/add_user_bloc.dart';
 
+/// BLoC ساخت حساب را آماده می‌کند و فرم افزودن کاربر را باز می‌کند.
 class AddUserPage extends StatelessWidget {
   const AddUserPage({super.key});
 
@@ -23,6 +24,7 @@ class AddUserPage extends StatelessWidget {
   }
 }
 
+/// فرم مشخصات، رمز، نقش و وضعیت حساب کاربر جدید.
 class AddUserView extends StatefulWidget {
   const AddUserView({super.key});
 
@@ -30,6 +32,7 @@ class AddUserView extends StatefulWidget {
   State<AddUserView> createState() => _AddUserViewState();
 }
 
+/// ورودی‌های فرم را نگه می‌دارد و تأیید یا خطای ثبت را از وضعیت BLoC نمایش می‌دهد.
 class _AddUserViewState extends State<AddUserView> {
   final _formKey = GlobalKey<FormState>();
 
@@ -50,6 +53,7 @@ class _AddUserViewState extends State<AddUserView> {
     super.dispose();
   }
 
+  /// فرم را اعتبارسنجی می‌کند و داده‌های حساب جدید را به BLoC می‌دهد.
   void _submit() {
     if (_formKey.currentState!.validate()) {
       if (_selectedRole == null) {
@@ -229,8 +233,12 @@ class _AddUserViewState extends State<AddUserView> {
                               return DropdownMenuItem<String>(
                                 value: role.roleNameValue,
                                 child: Text(
-                                  role.roleNameValue.isEmpty ? 'نامشخص' : role.roleNameValue,
-                                  style: MyTextStyle.textBlak12,
+                                  role.roleNameValue.isEmpty
+                                      ? 'نامشخص'
+                                      : role.roleNameValue,
+                                  style: MyTextStyle.textBlak12.copyWith(
+                                    color: Colors.black,
+                                  ),
                                 ),
                               );
                             }).toList(),

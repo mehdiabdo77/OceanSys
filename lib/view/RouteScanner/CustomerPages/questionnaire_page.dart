@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,6 +39,7 @@ Future<List<PlatformFile>> _takeFromCamera() async {
   ];
 }
 
+/// شناسه‌های بازدید را بررسی می‌کند، فرم را با Cubit باز می‌کند و نتیجه را اعلام می‌کند.
 Future<void> openQuestionnairePage(
   BuildContext context,
   CustomerInfoModel customer, {
@@ -75,13 +75,20 @@ Future<void> openQuestionnairePage(
       ),
     ),
   );
-  if (saved == true && context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('پرسش‌نامه ثبت شد.')));
+  if (saved != null && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          saved
+              ? 'پرسش‌نامه ثبت شد.'
+              : 'پرسش‌نامه آفلاین ذخیره شد؛ موقعیت هنگام ارسال بررسی می‌شود.',
+        ),
+      ),
+    );
   }
 }
 
+/// فرم پرسش‌نامهٔ مشتری با امکان افزودن عکس از گالری یا دوربین.
 class QuestionnairePage extends StatefulWidget {
   final CustomerInfoModel customer;
   final int customerCode;
@@ -102,6 +109,7 @@ class QuestionnairePage extends StatefulWidget {
   State<QuestionnairePage> createState() => _QuestionnairePageState();
 }
 
+/// ورودی‌ها، گزینه‌های انتخاب‌شده و عکس‌ها را تا واگذاری ثبت به Cubit نگه می‌دارد.
 class _QuestionnairePageState extends State<QuestionnairePage> {
   static const _maxBytes = QuestionnairePhotoSection.maxPhotoMiB * 1024 * 1024;
   final _formKey = GlobalKey<FormState>();
@@ -130,6 +138,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     super.dispose();
   }
 
+  /// فقط عکس‌های غیرتکراری و دارای مسیر، قالب و حجم مجاز را به فرم اضافه می‌کند.
   Future<void> _pickPhotos(QuestionnairePhotoPicker picker, {bool camera = false}) async {
     if (_picking || _photos.length >= QuestionnairePhotoSection.maxPhotos) return;
     FocusScope.of(context).unfocus();
@@ -180,6 +189,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     }
   }
 
+  /// فرم را اعتبارسنجی می‌کند و پاسخ‌ها و مسیر عکس‌ها را برای ثبت به Cubit می‌دهد.
   void _submit() {
     if (_picking) return;
     final invalidFields = _formKey.currentState!.validateGranularly();
@@ -219,6 +229,8 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       listener: (context, state) {
         if (state.status == CustomerQuestionnaireStatus.saved) {
           Navigator.of(context).pop(true);
+        } else if (state.status == CustomerQuestionnaireStatus.queued) {
+          Navigator.of(context).pop(false);
         }
       },
       builder: (context, state) {

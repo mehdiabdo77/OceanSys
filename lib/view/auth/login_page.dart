@@ -11,6 +11,7 @@ import 'package:ocean_sys/view/auth/cubit/login_cubit.dart';
 import 'package:ocean_sys/view/auth/cubit/login_state.dart';
 import 'package:ocean_sys/view/main/menu_page.dart';
 
+/// صفحهٔ ورود اصلی برنامه با فرم حساب کاربری و تنظیم نشانی سرور.
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -18,6 +19,7 @@ class LoginPage extends StatefulWidget {
   State<LoginPage> createState() => _LoginPageState();
 }
 
+/// ورودی‌های فرم و جلوه‌های متحرک ورود را مدیریت می‌کند و نتیجهٔ ورود را از Cubit می‌گیرد.
 class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
   late StreamSubscription<AccelerometerEvent> _accelerometerSubscription;
   double _xOffset = 0.0;
@@ -43,6 +45,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
     )..repeat();
   }
 
+  /// نام کاربری و رمز ذخیره‌شده را، در صورت وجود، در فرم قرار می‌دهد.
   void _checkSavedCredentials() {
     final username = storage.read(StorageKey.username);
     final password = storage.read(StorageKey.password);
@@ -112,9 +115,9 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
             (route) => false,
           );
         } else if (state is LoginError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+          );
         }
       },
       child: Scaffold(
@@ -329,6 +332,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
     );
   }
 
+  /// پنجرهٔ مشاهده و تغییر نشانی سرور برنامه را باز می‌کند.
   void getServerAddress(BuildContext context) {
     showDialog(
       context: context,
@@ -360,6 +364,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
   }
 }
 
+/// موقعیت، اندازه و سرعت یک حباب در پس‌زمینهٔ متحرک صفحهٔ ورود.
 class Bubble {
   double x;
   double y;
@@ -376,6 +381,7 @@ class Bubble {
   });
 }
 
+/// لایه‌های موج متحرک پس‌زمینهٔ فرم ورود را رسم می‌کند.
 class WaveAnimation extends StatelessWidget {
   final AnimationController controller;
   final Size size;
@@ -412,6 +418,7 @@ class WaveAnimation extends StatelessWidget {
   }
 }
 
+/// مسیر برش هر موج را از روی اندازهٔ ویجت و مقدار انیمیشن می‌سازد.
 class WaveClipper extends CustomClipper<Path> {
   final double animation;
 

@@ -1,3 +1,4 @@
+/// یک مجوز و اطلاعاتی که برای نمایش یا بررسی آن در برنامه لازم است.
 class PermissionItemModel {
   String? name;
   dynamic hasAccess;
@@ -10,6 +11,7 @@ class PermissionItemModel {
   }
 }
 
+/// وضعیت پاسخ و فهرست مجوزهای برگشتی از API را نگه می‌دارد.
 class PermissionModel {
   bool? status;
   List<PermissionItemModel>? data;

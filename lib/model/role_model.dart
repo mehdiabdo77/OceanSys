@@ -1,5 +1,6 @@
 import 'package:ocean_sys/model/UserModel/Permission_model.dart';
 
+/// یکی از نقش‌های قابل تخصیص به کاربر و مجوزهای همراه آن، اگر سرور آن‌ها را برگرداند.
 class RoleModel {
   int? id;
   int? roleId;

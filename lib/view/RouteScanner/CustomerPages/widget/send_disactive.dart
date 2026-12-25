@@ -8,6 +8,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
 
+/// پنجرهٔ تغییر وضعیت مشتری را باز می‌کند و دلیل و توضیح را به BLoC می‌سپارد.
 void sendDisActive(BuildContext context, CustomerInfoModel customer) {
   String? selectedReason;
   const List<String> reasons = [

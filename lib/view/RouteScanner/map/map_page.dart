@@ -12,6 +12,7 @@ import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync
 import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync_event.dart';
 import 'package:ocean_sys/view/RouteScanner/map/bloc/location_sync/location_sync_state.dart';
 
+/// نقشهٔ مشتریان مسیر و موقعیت فعلی کاربر در بخش اسکنر.
 class MapPage extends StatefulWidget {
   const MapPage({super.key});
 
@@ -19,6 +20,7 @@ class MapPage extends StatefulWidget {
   State<MapPage> createState() => _MapPageState();
 }
 
+/// دریافت سریع موقعیت را در طول عمر صفحه فعال می‌کند و با اولین موقعیت روی کاربر زوم می‌کند.
 class _MapPageState extends State<MapPage> {
   late final LocationSyncBloc _locationSyncBloc;
   final MapController _mapController = MapController();
@@ -74,13 +76,13 @@ class _MapPageState extends State<MapPage> {
                 builder: (context, customerState) {
                   final markers = <Marker>[];
 
-                  // Customer markers
+                  // نشانگرهای مشتری با رنگ متناسب با وضعیت بازدید.
                   if (customerState is CustomerInfoLoaded) {
                     final customerPoints = context
                         .read<CustomerInfoBloc>()
                         .getPoints(customerState.customers);
 
-                    // Debug print customer points
+                    // نام و مختصات نقاط برای عیب‌یابی در کنسول چاپ می‌شوند.
                     print(
                       "=== Customer Markers (${customerPoints.length}) ===",
                     );

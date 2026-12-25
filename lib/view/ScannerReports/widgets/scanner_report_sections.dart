@@ -1,5 +1,6 @@
 part of '../scanner_report_page.dart';
 
+/// کارت بازشوندهٔ یک بخش گزارش که می‌تواند در حالت بسته هم پیش‌نمایش نشان دهد.
 class _ReportSectionCard extends StatefulWidget {
   final IconData icon;
   final String title;
@@ -21,6 +22,7 @@ class _ReportSectionCard extends StatefulWidget {
   State<_ReportSectionCard> createState() => _ReportSectionCardState();
 }
 
+/// باز و بسته بودن کارت و زمان نمایش پیش‌نمایش را مدیریت می‌کند.
 class _ReportSectionCardState extends State<_ReportSectionCard> {
   bool _expanded = false;
 
@@ -30,17 +32,30 @@ class _ReportSectionCardState extends State<_ReportSectionCard> {
     final colors = theme.colorScheme;
     final preview = widget.collapsedPreview;
     final tile = ExpansionTile(
-      // Do not mount the data loader until this section is opened.
+      // ویجت بارگیری دادهٔ این بخش فقط هنگام باز شدن ساخته می‌شود.
       maintainState: false,
-      onExpansionChanged: preview == null ? null : (expanded) => setState(() => _expanded = expanded),
+      onExpansionChanged: preview == null
+          ? null
+          : (expanded) => setState(() => _expanded = expanded),
       shape: const Border(),
       collapsedShape: const Border(),
       tilePadding: const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
       childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
       leading: _ReportIcon(widget.icon, warning: widget.warning),
-      title: Text(widget.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-      subtitle: Text(widget.subtitle, style: TextStyle(color: colors.onSurfaceVariant, overflow: TextOverflow.visible)),
+      title: Text(
+        widget.title,
+        style: theme.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      subtitle: Text(
+        widget.subtitle,
+        style: TextStyle(
+          color: colors.onSurfaceVariant,
+          overflow: TextOverflow.visible,
+        ),
+      ),
       children: [
         const Divider(),
         Builder(builder: widget.builder),
@@ -58,7 +73,10 @@ class _ReportSectionCardState extends State<_ReportSectionCard> {
                 Visibility(
                   visible: !_expanded,
                   maintainState: true,
-                  child: Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 14), child: preview),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                    child: preview,
+                  ),
                 ),
               ],
             ),
@@ -66,6 +84,7 @@ class _ReportSectionCardState extends State<_ReportSectionCard> {
   }
 }
 
+/// آیکون استاندارد بخش گزارش با امکان نمایش رنگ هشدار.
 class _ReportIcon extends StatelessWidget {
   final IconData icon;
   final bool warning;
@@ -82,12 +101,17 @@ class _ReportIcon extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(10),
-        child: Icon(icon, color: warning ? colors.error : colors.onPrimaryContainer, size: 21),
+        child: Icon(
+          icon,
+          color: warning ? colors.error : colors.onPrimaryContainer,
+          size: 21,
+        ),
       ),
     );
   }
 }
 
+/// یک برچسب کوتاه برای نمایش اطلاعات یا وضعیت در کارت گزارش.
 class _ReportTag extends StatelessWidget {
   final String text;
   final IconData? icon;
@@ -109,7 +133,13 @@ class _ReportTag extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (icon != null) Icon(icon, size: 16, color: colors.error),
-            Text(text, style: TextStyle(color: colors.onSurface, overflow: TextOverflow.visible)),
+            Text(
+              text,
+              style: TextStyle(
+                color: colors.onSurface,
+                overflow: TextOverflow.visible,
+              ),
+            ),
           ],
         ),
       ),
@@ -117,6 +147,7 @@ class _ReportTag extends StatelessWidget {
   }
 }
 
+/// پیام و آیکون مناسب را زمانی نشان می‌دهد که یک بخش داده‌ای ندارد.
 class _ReportEmpty extends StatelessWidget {
   final IconData icon;
   final String message;
@@ -132,7 +163,11 @@ class _ReportEmpty extends StatelessWidget {
         children: [
           Icon(icon, color: color),
           const SizedBox(height: 6),
-          Text(message, textAlign: TextAlign.center, style: TextStyle(color: color, overflow: TextOverflow.visible)),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: color, overflow: TextOverflow.visible),
+          ),
         ],
       ),
     );
@@ -159,6 +194,7 @@ const _customerFieldLabels = {
   'customer_status': 'وضعیت در اطلاعات پایه',
 };
 
+/// اطلاعات پایهٔ مشتری را با برچسب‌های فارسی نمایش می‌دهد.
 class _CustomerFields extends StatelessWidget {
   final ScannerReportDetail detail;
 
@@ -172,13 +208,20 @@ class _CustomerFields extends StatelessWidget {
         _DetailField('کد مشتری', detail.customer.code.toString()),
         for (final entry in _customerFieldLabels.entries)
           _DetailField(entry.value, detail.fields[entry.key]?.toString()),
-        _DetailField('تاریخ آخرین بازدید ثبت‌شده', _formatStoredDate(context, detail.fields['visit_date'])),
-        _DetailField('گروه آخرین بازدید ثبت‌شده', detail.fields['visit_group_id']?.toString()),
+        _DetailField(
+          'تاریخ آخرین بازدید ثبت‌شده',
+          _formatStoredDate(context, detail.fields['visit_date']),
+        ),
+        _DetailField(
+          'گروه آخرین بازدید ثبت‌شده',
+          detail.fields['visit_group_id']?.toString(),
+        ),
       ],
     );
   }
 }
 
+/// آخرین ویرایش و دلیل غیرفعال‌سازی مشتری را در صورت وجود نمایش می‌دهد.
 class _CustomerChanges extends StatelessWidget {
   final ScannerReportDetail detail;
 
@@ -189,7 +232,10 @@ class _CustomerChanges extends StatelessWidget {
     final edit = detail.edit;
     final deactivation = detail.deactivation;
     if (edit == null && deactivation == null) {
-      return const _ReportEmpty(icon: Icons.edit_note, message: 'تغییری برای این مشتری ثبت نشده است.');
+      return const _ReportEmpty(
+        icon: Icons.edit_note,
+        message: 'تغییری برای این مشتری ثبت نشده است.',
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,11 +256,20 @@ class _CustomerChanges extends StatelessWidget {
             submission: edit,
             children: [
               if (edit.changes.isEmpty)
-                const Text('مقادیر ثبت‌شده تفاوتی با اطلاعات پایهٔ فعلی ندارند.', overflow: TextOverflow.visible),
+                const Text(
+                  'مقادیر ثبت‌شده تفاوتی با اطلاعات پایهٔ فعلی ندارند.',
+                  overflow: TextOverflow.visible,
+                ),
               for (final change in edit.changes) ...[
                 const Divider(),
-                Text(_customerFieldLabels[change.field] ?? change.field, style: const TextStyle(fontWeight: FontWeight.bold)),
-                _DetailField('اطلاعات پایه', change.originalValue ?? 'ثبت نشده'),
+                Text(
+                  _customerFieldLabels[change.field] ?? change.field,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                _DetailField(
+                  'اطلاعات پایه',
+                  change.originalValue ?? 'ثبت نشده',
+                ),
                 _DetailField('مقدار ثبت‌شده', change.submittedValue),
               ],
             ],
@@ -224,6 +279,7 @@ class _CustomerChanges extends StatelessWidget {
   }
 }
 
+/// برچسب و مقدار یک فیلد گزارش را نمایش می‌دهد و مقدار خالی را پنهان می‌کند.
 class _DetailField extends StatelessWidget {
   final String label;
   final String? value;
@@ -238,10 +294,15 @@ class _DetailField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Text.rich(
-        TextSpan(children: [
-          TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.w600)),
-          TextSpan(text: contents),
-        ]),
+        TextSpan(
+          children: [
+            TextSpan(
+              text: '$label: ',
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            TextSpan(text: contents),
+          ],
+        ),
         style: TextStyle(color: colors.onSurface),
         overflow: TextOverflow.visible,
       ),
@@ -249,19 +310,27 @@ class _DetailField extends StatelessWidget {
   }
 }
 
+/// نمای مشترک رکوردهای گزارش، همراه با مشخصات ثبت و موقعیت در صورت وجود.
 class _RecordPanel extends StatelessWidget {
   final String title;
   final ScannerReportSubmission submission;
   final bool warning;
   final List<Widget> children;
 
-  const _RecordPanel({required this.title, required this.submission, this.warning = false, this.children = const []});
+  const _RecordPanel({
+    required this.title,
+    required this.submission,
+    this.warning = false,
+    this.children = const [],
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final date = submission.createdAt;
+    final point = submission.mapPoint;
+    final captured = point?.capturedAt;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -272,14 +341,36 @@ class _RecordPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title, style: theme.textTheme.titleSmall?.copyWith(
-            color: warning ? colors.onErrorContainer : colors.onSurface,
-            fontWeight: FontWeight.bold,
-          ), overflow: TextOverflow.visible),
+          Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: warning ? colors.onErrorContainer : colors.onSurface,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.visible,
+          ),
           const SizedBox(height: 4),
           _DetailField('ثبت‌کننده', submission.submittedBy),
-          _DetailField('زمان ثبت', date == null ? null : _dateTime(context, date)),
+          _DetailField(
+            'زمان ثبت',
+            date == null ? null : _dateTime(context, date),
+          ),
           _DetailField('گروه بازدید', submission.visitGroupId),
+          if (point != null) ...[
+            _DetailField(
+              'عرض جغرافیایی محل ثبت فرم',
+              point.latitude.toStringAsFixed(6),
+            ),
+            _DetailField(
+              'طول جغرافیایی محل ثبت فرم',
+              point.longitude.toStringAsFixed(6),
+            ),
+            if (captured != null)
+              _DetailField(
+                'زمان ثبت روی گوشی',
+                _dateTime(context, captured.toLocal()),
+              ),
+          ],
           ...children,
         ],
       ),
@@ -287,6 +378,7 @@ class _RecordPanel extends StatelessWidget {
   }
 }
 
+/// عنوان، توضیح و آیکون نمایشی هر نوع تاریخچه را مشخص می‌کند.
 extension on ScannerReportSection {
   IconData get icon => switch (this) {
     ScannerReportSection.products => Icons.shopping_bag_outlined,
@@ -303,25 +395,39 @@ extension on ScannerReportSection {
   };
 
   String get subtitle => switch (this) {
-    ScannerReportSection.products => 'کالاهای اعلام‌شده در بازدید، نه فاکتور فروش',
+    ScannerReportSection.products =>
+      'کالاهای اعلام‌شده در بازدید، نه فاکتور فروش',
     ScannerReportSection.crm => 'اطلاعات و توضیحات ثبت‌شده دربارهٔ مشتری',
     ScannerReportSection.questionnaires => 'پاسخ‌های فرم و عکس‌های مرتبط',
     ScannerReportSection.visits => 'زمان، بازرس و وضعیت بازدید',
   };
 }
 
+/// تاریخچهٔ بخش انتخاب‌شدهٔ پرونده را از مخزن می‌گیرد و رکوردها را نمایش می‌دهد.
 class _ReportHistory extends StatelessWidget {
   final int code;
   final ScannerReportRepository repository;
   final ScannerReportSection section;
 
-  const _ReportHistory({required this.code, required this.repository, required this.section});
+  const _ReportHistory({
+    required this.code,
+    required this.repository,
+    required this.section,
+  });
 
   @override
   Widget build(BuildContext context) {
     return _PagedRecords<ScannerReportRecord>(
-      fetch: (beforeId, token) => repository.history(code, section, beforeId: beforeId, cancelToken: token),
-      empty: _ReportEmpty(icon: section.icon, message: 'رکوردی در این بخش ثبت نشده است.'),
+      fetch: (beforeId, token) => repository.history(
+        code,
+        section,
+        beforeId: beforeId,
+        cancelToken: token,
+      ),
+      empty: _ReportEmpty(
+        icon: section.icon,
+        message: 'رکوردی در این بخش ثبت نشده است.',
+      ),
       moreLabel: 'سوابق بیشتر',
       builder: (context, records) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -384,42 +490,66 @@ class _ReportHistory extends StatelessWidget {
             ),
         ],
         ScannerReportSection.visits => [
-          _DetailField('تاریخ بازدید', _formatStoredDate(context, fields['visit_date'])),
+          _DetailField(
+            'تاریخ بازدید',
+            _formatStoredDate(context, fields['visit_date']),
+          ),
           _DetailField('وضعیت بازدید', visitStatus),
-          _DetailField('ویرایش مشتری در این بازدید ثبت شد', yesNo('edit_status')),
+          _DetailField(
+            'ویرایش مشتری در این بازدید ثبت شد',
+            yesNo('edit_status'),
+          ),
         ],
       },
     );
   }
 
   void _openQuestionnairePhotos(BuildContext context, int id) {
-    Navigator.of(context).push<void>(MaterialPageRoute(
-      builder: (_) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          appBar: AppBar(title: Text('عکس‌های پرسش‌نامه $id')),
-          body: SafeArea(child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [_CustomerPhotos(code: code, repository: repository, questionnaireId: id)],
-          )),
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            appBar: AppBar(title: Text('عکس‌های پرسش‌نامه $id')),
+            body: SafeArea(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _CustomerPhotos(
+                    code: code,
+                    repository: repository,
+                    questionnaireId: id,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
-    ));
+    );
   }
 }
 
+/// نمایش عمومی نتایج صفحه‌بندی‌شده با امکان دریافت نتایج بیشتر.
 class _PagedRecords<T> extends StatefulWidget {
-  final Future<ScannerReportSlice<T>> Function(int? beforeId, CancelToken token) fetch;
+  final Future<ScannerReportSlice<T>> Function(int? beforeId, CancelToken token)
+  fetch;
   final Widget Function(BuildContext context, List<T> items) builder;
   final Widget empty;
   final String? moreLabel;
 
-  const _PagedRecords({required this.fetch, required this.builder, required this.empty, this.moreLabel});
+  const _PagedRecords({
+    required this.fetch,
+    required this.builder,
+    required this.empty,
+    this.moreLabel,
+  });
 
   @override
   State<_PagedRecords<T>> createState() => _PagedRecordsState<T>();
 }
 
+/// نتایج دریافت‌شده، نشانگر صفحهٔ بعد و وضعیت خطا یا بارگیری را نگه می‌دارد.
 class _PagedRecordsState<T> extends State<_PagedRecords<T>> {
   final _items = <T>[];
   CancelToken? _request;
@@ -439,6 +569,7 @@ class _PagedRecordsState<T> extends State<_PagedRecords<T>> {
     super.dispose();
   }
 
+  /// صفحهٔ بعد را با شناسهٔ مرزی می‌گیرد و رکوردهای تازه را به فهرست اضافه می‌کند.
   Future<void> _load() async {
     if (_loading) return;
     final request = _request = CancelToken();
@@ -479,7 +610,9 @@ class _PagedRecordsState<T> extends State<_PagedRecords<T>> {
         else if (_items.isEmpty)
           widget.empty
         else if (_beforeId != null && widget.moreLabel != null)
-          Center(child: TextButton(onPressed: _load, child: Text(widget.moreLabel!))),
+          Center(
+            child: TextButton(onPressed: _load, child: Text(widget.moreLabel!)),
+          ),
       ],
     );
   }

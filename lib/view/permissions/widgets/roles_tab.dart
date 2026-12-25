@@ -6,6 +6,7 @@ import 'package:ocean_sys/model/role_model.dart';
 import '../cubit/permission_cubit.dart';
 import '../cubit/permission_state.dart';
 
+/// فهرست نقش‌ها و فرم تغییر مجوزهای هر نقش را نمایش می‌دهد.
 class RolesTab extends StatefulWidget {
   final List<RoleModel> roles;
   final List<PermissionListModel> permissions;
@@ -16,9 +17,11 @@ class RolesTab extends StatefulWidget {
   State<RolesTab> createState() => _RolesTabState();
 }
 
+/// انتخاب‌های موقت مجوز هر نقش را تا زمان اعمال تغییرات نگه می‌دارد.
 class _RolesTabState extends State<RolesTab> {
   final Map<String, Map<String, bool>> _tempPermissionsMap = {};
 
+  /// مجوز را در قالب‌های مختلف پاسخ سرور پیدا می‌کند و مقدار دسترسی را می‌خواند.
   bool _hasPermission(RoleModel role, String code) {
     final normalizedCode = code.trim().toUpperCase();
     if (role.permissions != null && role.permissions!.isNotEmpty) {

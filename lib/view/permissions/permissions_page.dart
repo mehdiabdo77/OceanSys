@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ocean_sys/constans/my_color.dart';
 import 'package:ocean_sys/view/widgets/app_snack_bar.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
 import 'package:ocean_sys/model/permission_list_model.dart';
@@ -9,6 +10,7 @@ import 'cubit/permission_state.dart';
 import 'widgets/users_tab.dart';
 import 'widgets/roles_tab.dart';
 
+/// صفحهٔ مدیریت دسترسی با تب‌های کاربران و نقش‌ها.
 class PermissionsPage extends StatefulWidget {
   const PermissionsPage({super.key});
 
@@ -16,6 +18,7 @@ class PermissionsPage extends StatefulWidget {
   State<PermissionsPage> createState() => _PermissionsPageState();
 }
 
+/// تب فعال، فیلترها و وضعیت دریافت اطلاعات مدیریت دسترسی را در صفحه هماهنگ می‌کند.
 class _PermissionsPageState extends State<PermissionsPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
@@ -85,11 +88,13 @@ class _PermissionsPageState extends State<PermissionsPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: SolidColors.appBorColor,
       appBar: AppBar(
+        backgroundColor: SolidColors.appBorColor,
         title: const Text('مدیریت دسترسی‌ها'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.filter_list),
+            icon: const Icon(Icons.filter_alt),
             onPressed: () => _showFilterDialog(context),
             tooltip: 'فیلتر کاربران',
           ),

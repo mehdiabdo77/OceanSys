@@ -10,21 +10,25 @@ import 'package:ocean_sys/view/ScannerReports/cubit/scanner_page_cubit.dart';
 part 'widgets/scanner_report_sections.dart';
 part 'widgets/scanner_report_photos.dart';
 
+/// فهرست گزارش مشتریان را باز می‌کند و Cubit جست‌وجو را با مخزن گزارش می‌سازد.
 class ScannerReportPage extends StatelessWidget {
-
-
   const ScannerReportPage({super.key, required this.repository});
   final ScannerReportRepository repository;
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => ScannerPageCubit<ScannerReportCustomer>((search, _, request) async {
-      final customers = await repository.customers(search, cancelToken: request);
-      return ScannerMonitorPageData(customers, null);
-    }),
+    create: (_) =>
+        ScannerPageCubit<ScannerReportCustomer>((search, _, request) async {
+          final customers = await repository.customers(
+            search,
+            cancelToken: request,
+          );
+          return ScannerMonitorPageData(customers, null);
+        }),
     child: _ScannerCustomerList(repository: repository),
   );
 }
 
+/// نمای جست‌وجو و انتخاب مشتری برای باز کردن پروندهٔ گزارش.
 class _ScannerCustomerList extends StatefulWidget {
   final ScannerReportRepository repository;
 
@@ -34,6 +38,7 @@ class _ScannerCustomerList extends StatefulWidget {
   State<_ScannerCustomerList> createState() => _ScannerCustomerListState();
 }
 
+/// کادر جست‌وجو و رفتن از فهرست به صفحهٔ جزئیات مشتری را مدیریت می‌کند.
 class _ScannerCustomerListState extends State<_ScannerCustomerList> {
   final _controller = TextEditingController();
 
@@ -45,18 +50,22 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
 
   void _openCustomer(ScannerReportCustomer customer) {
     FocusScope.of(context).unfocus();
-    Navigator.of(context).push<void>(MaterialPageRoute(
-      builder: (_) => _CustomerDetailPage(
-        customer: customer,
-        repository: widget.repository,
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => _CustomerDetailPage(
+          customer: customer,
+          repository: widget.repository,
+        ),
       ),
-    ));
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ScannerPageCubit<ScannerReportCustomer>>();
-    final state = context.watch<ScannerPageCubit<ScannerReportCustomer>>().state;
+    final state = context
+        .watch<ScannerPageCubit<ScannerReportCustomer>>()
+        .state;
     final customers = state.items;
     final error = state.error;
     final theme = Theme.of(context);
@@ -64,7 +73,9 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('گزارش مشتریان', style: TextStyle(color: Colors.white))),
+        appBar: AppBar(
+          title: const Text('گزارش مشتریان'),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -77,7 +88,10 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('پرونده‌های مشتریان', style: theme.textTheme.headlineSmall),
+                        Text(
+                          'پرونده‌های مشتریان',
+                          style: theme.textTheme.headlineSmall,
+                        ),
                         const SizedBox(height: 12),
                         TextField(
                           controller: _controller,
@@ -91,7 +105,9 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
                             counterText: '',
                             filled: true,
                             fillColor: colors.surfaceContainerLow,
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
                             prefixIcon: const Icon(Icons.search),
                             suffixIcon: _controller.text.isEmpty
                                 ? null
@@ -110,17 +126,26 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
                   ),
                   Expanded(
                     child: error != null
-                        ? Center(child: _ReportError(error: error, onRetry: cubit.refresh))
+                        ? Center(
+                            child: _ReportError(
+                              error: error,
+                              onRetry: cubit.refresh,
+                            ),
+                          )
                         : state.loading
                         ? const Center(child: CircularProgressIndicator())
                         : RefreshIndicator(
                             onRefresh: cubit.refresh,
                             child: ListView.separated(
-                              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                              keyboardDismissBehavior:
+                                  ScrollViewKeyboardDismissBehavior.onDrag,
                               physics: const AlwaysScrollableScrollPhysics(),
                               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                              itemCount: customers.isEmpty ? 1 : customers.length,
-                              separatorBuilder: (_, _) => const SizedBox(height: 8),
+                              itemCount: customers.isEmpty
+                                  ? 1
+                                  : customers.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: 8),
                               itemBuilder: (context, index) {
                                 if (customers.isEmpty) {
                                   return _ReportEmpty(
@@ -133,21 +158,37 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
                                 final customer = customers[index];
                                 return Card.outlined(
                                   margin: EdgeInsets.zero,
-                                  color: customer.isDeactivated ? colors.errorContainer : null,
+                                  color: customer.isDeactivated
+                                      ? colors.errorContainer
+                                      : null,
                                   child: ListTile(
-                                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 8,
+                                    ),
                                     leading: _ReportIcon(
-                                      customer.isDeactivated ? Icons.block_outlined : Icons.storefront_outlined,
+                                      customer.isDeactivated
+                                          ? Icons.block_outlined
+                                          : Icons.storefront_outlined,
                                       warning: customer.isDeactivated,
                                     ),
-                                    textColor: customer.isDeactivated ? colors.onErrorContainer : colors.onSurface,
-                                    title: Text(customer.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                                    subtitle: Text([
-                                      'کد ${customer.code} · مسیر ${customer.route}',
-                                      'آخرین اسکن: ${_dateTime(context, customer.lastScannedAt)}',
-                                      if (customer.isDeactivated) 'غیرفعال',
-                                    ].join('\n'), overflow: TextOverflow.visible),
-                                    trailing: const Icon(Icons.chevron_left),
+                                    textColor: customer.isDeactivated
+                                        ? colors.onErrorContainer
+                                        : colors.onSurface,
+                                    title: Text(
+                                      customer.title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    subtitle: Text(
+                                      [
+                                        'کد ${customer.code} · مسیر ${customer.route}',
+                                        'آخرین اسکن: ${_dateTime(context, customer.lastScannedAt)}',
+                                        if (customer.isDeactivated) 'غیرفعال',
+                                      ].join('\n'),
+                                      overflow: TextOverflow.visible,
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
                                     onTap: () => _openCustomer(customer),
                                   ),
                                 );
@@ -165,6 +206,7 @@ class _ScannerCustomerListState extends State<_ScannerCustomerList> {
   }
 }
 
+/// صفحهٔ پروندهٔ یک مشتری شامل مشخصات، تغییرات، عکس‌ها و تاریخچه.
 class _CustomerDetailPage extends StatefulWidget {
   final ScannerReportCustomer customer;
   final ScannerReportRepository repository;
@@ -175,6 +217,7 @@ class _CustomerDetailPage extends StatefulWidget {
   State<_CustomerDetailPage> createState() => _CustomerDetailPageState();
 }
 
+/// بارگیری جزئیات، تلاش مجدد و لغو درخواست هنگام بستن صفحه را مدیریت می‌کند.
 class _CustomerDetailPageState extends State<_CustomerDetailPage> {
   CancelToken? _request;
   late Future<ScannerReportDetail> _detail;
@@ -185,6 +228,7 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
     _detail = _fetch();
   }
 
+  /// درخواست قبلی را لغو می‌کند و جزئیات را دوباره از مخزن گزارش می‌گیرد.
   Future<ScannerReportDetail> _fetch() {
     _request?.cancel();
     final request = _request = CancelToken();
@@ -204,7 +248,9 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('پروندهٔ مشتری', style: TextStyle(color: Colors.white))),
+        appBar: AppBar(
+          title: const Text('پروندهٔ مشتری'),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -216,10 +262,12 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   if (snapshot.hasError) {
-                    return Center(child: _ReportError(
-                      error: snapshot.error!,
-                      onRetry: () => setState(() => _detail = _fetch()),
-                    ));
+                    return Center(
+                      child: _ReportError(
+                        error: snapshot.error!,
+                        onRetry: () => setState(() => _detail = _fetch()),
+                      ),
+                    );
                   }
                   final detail = snapshot.data!;
                   return ListView(
@@ -230,9 +278,15 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
                       _ReportSectionCard(
                         icon: Icons.collections_outlined,
                         title: 'عکس‌های بازدید',
-                        subtitle: 'عکس‌های اخیر؛ برای دیدن همهٔ عکس‌ها بخش را باز کنید.',
-                        collapsedPreview: _CustomerPhotos(code: code, repository: repository, preview: true),
-                        builder: (_) => _CustomerPhotos(code: code, repository: repository),
+                        subtitle:
+                            'عکس‌های اخیر؛ برای دیدن همهٔ عکس‌ها بخش را باز کنید.',
+                        collapsedPreview: _CustomerPhotos(
+                          code: code,
+                          repository: repository,
+                          preview: true,
+                        ),
+                        builder: (_) =>
+                            _CustomerPhotos(code: code, repository: repository),
                       ),
                       _ReportSectionCard(
                         icon: Icons.badge_outlined,
@@ -252,7 +306,11 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
                           icon: section.icon,
                           title: section.title,
                           subtitle: section.subtitle,
-                          builder: (_) => _ReportHistory(code: code, repository: repository, section: section),
+                          builder: (_) => _ReportHistory(
+                            code: code,
+                            repository: repository,
+                            section: section,
+                          ),
                         ),
                     ],
                   );
@@ -266,6 +324,7 @@ class _CustomerDetailPageState extends State<_CustomerDetailPage> {
   }
 }
 
+/// خلاصهٔ مشخصات و وضعیت مشتری را بالای پرونده نمایش می‌دهد.
 class _CustomerHeader extends StatelessWidget {
   final ScannerReportDetail detail;
 
@@ -277,8 +336,12 @@ class _CustomerHeader extends StatelessWidget {
     final colors = theme.colorScheme;
     final customer = detail.customer;
     final deactivated = customer.isDeactivated;
-    final background = deactivated ? colors.errorContainer : colors.primaryContainer;
-    final foreground = deactivated ? colors.onErrorContainer : colors.onPrimaryContainer;
+    final background = deactivated
+        ? colors.errorContainer
+        : colors.primaryContainer;
+    final foreground = deactivated
+        ? colors.onErrorContainer
+        : colors.onPrimaryContainer;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -301,17 +364,27 @@ class _CustomerHeader extends StatelessWidget {
               children: [
                 _ReportIcon(Icons.storefront_outlined, warning: deactivated),
                 _ReportTag('کد ${customer.code}'),
-                if (customer.route.trim().isNotEmpty) _ReportTag('مسیر ${customer.route}'),
-                if (deactivated) const _ReportTag('غیرفعال', icon: Icons.block_outlined),
+                if (customer.route.trim().isNotEmpty)
+                  _ReportTag('مسیر ${customer.route}'),
+                if (deactivated)
+                  const _ReportTag('غیرفعال', icon: Icons.block_outlined),
               ],
             ),
             const SizedBox(height: 12),
-            Text(customer.title, style: theme.textTheme.headlineSmall?.copyWith(color: foreground, fontWeight: FontWeight.bold)),
-            if (customer.name.trim().isNotEmpty && customer.name.trim() != customer.title.trim())
+            Text(
+              customer.title,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: foreground,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            if (customer.name.trim().isNotEmpty &&
+                customer.name.trim() != customer.title.trim())
               Text(customer.name),
             const SizedBox(height: 12),
             Text('آخرین اسکن: ${_dateTime(context, customer.lastScannedAt)}'),
-            if (detail.fields['scanner_name'] case final String name when name.trim().isNotEmpty)
+            if (detail.fields['scanner_name'] case final String name
+                when name.trim().isNotEmpty)
               Text('بازرس: $name'),
           ],
         ),
@@ -320,6 +393,7 @@ class _CustomerHeader extends StatelessWidget {
   }
 }
 
+/// خطای دریافت گزارش و دکمهٔ تلاش مجدد را نمایش می‌دهد.
 class _ReportError extends StatelessWidget {
   final Object error;
   final VoidCallback onRetry;
@@ -329,14 +403,20 @@ class _ReportError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final failure = error;
-    final status = failure is DioException ? failure.response?.statusCode : null;
+    final status = failure is DioException
+        ? failure.response?.statusCode
+        : null;
     final message = scannerReportError(error);
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(message, textAlign: TextAlign.center, overflow: TextOverflow.visible),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.visible,
+          ),
           if (status != 401 && status != 403)
             TextButton(onPressed: onRetry, child: const Text('تلاش دوباره')),
         ],

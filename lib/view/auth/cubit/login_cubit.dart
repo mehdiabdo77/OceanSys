@@ -6,6 +6,7 @@ import 'package:ocean_sys/constans/storage_const.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 import 'login_state.dart';
 
+/// فرم ورود، ذخیرهٔ نشانی سرور و وضعیت ورود کاربر را مدیریت می‌کند.
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitial());
 
@@ -14,14 +15,16 @@ class LoginCubit extends Cubit<LoginState> {
   final TextEditingController serverAddressController = TextEditingController();
   final storage = AppStorage.instance;
 
+  /// فرم را با اطلاعات ذخیره‌شده روی دستگاه پر می‌کند.
   void init() {
     usernameController.text = storage.read(StorageKey.username) ?? '';
     passwordController.text = storage.read(StorageKey.password) ?? '';
     serverAddressController.text = storage.read(StorageKey.serverAddress) ?? '';
   }
 
+  /// درخواست ورود را می‌فرستد؛ پس از پاسخ موفق، توکن و اطلاعات ورود را ذخیره می‌کند.
   Future<void> login() async {
-    // If controllers are empty, try to read from storage
+    // اگر فیلدی خالی باشد، از اطلاعات ذخیره‌شده استفاده می‌کنیم.
     if (usernameController.text.isEmpty || passwordController.text.isEmpty) {
       final savedUsername = storage.read(StorageKey.username);
       final savedPassword = storage.read(StorageKey.password);
@@ -31,7 +34,7 @@ class LoginCubit extends Cubit<LoginState> {
         return;
       }
 
-      // Use saved values
+      // فیلدهای فرم را با اطلاعات ذخیره‌شده پر می‌کنیم.
       usernameController.text = savedUsername;
       passwordController.text = savedPassword;
     }
@@ -61,6 +64,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
+  /// نشانی غیرخالی را ذخیره می‌کند تا درخواست‌ها به همان سرور فرستاده شوند.
   Future<void> saveServerAddress() async {
     final server = serverAddressController.text.trim();
     if (server.isEmpty) {
@@ -74,6 +78,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
+  /// پیش از بستن کیوبیت، کنترلرهای فیلدهای ورود را آزاد می‌کند.
   @override
   Future<void> close() {
     usernameController.dispose();

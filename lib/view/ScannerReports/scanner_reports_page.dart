@@ -1,9 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ocean_sys/constans/my_color.dart';
+import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/view/ScannerReports/cubit/scanner_access_cubit.dart';
 import 'package:ocean_sys/view/ScannerReports/scanner_monitor_page.dart';
 import 'package:ocean_sys/view/ScannerReports/scanner_report_page.dart';
 
+/// ورودی گزارش‌های اسکنر؛ بر اساس وضعیت دسترسی، فرم ورود یا منوی گزارش را نشان می‌دهد.
 class ScannerReportsPage extends StatelessWidget {
   const ScannerReportsPage({super.key});
 
@@ -16,11 +19,9 @@ class ScannerReportsPage extends StatelessWidget {
       textDirection: TextDirection.rtl,
       child: BlocBuilder<ScannerAccessCubit, ScannerAccessState>(
         builder: (context, state) => Scaffold(
+          backgroundColor: SolidColors.homepage,
           appBar: AppBar(
-            title: const Text(
-              'گزارش‌ها',
-              style: TextStyle(color: Colors.white),
-            ),
+            title: const Text('گزارش‌ها'),
             actions: [
               if (!cubit.sharedSession &&
                   state.status == ScannerAccessStatus.allowed)
@@ -90,9 +91,9 @@ class ScannerReportsPage extends StatelessWidget {
                             const SizedBox(height: 6),
                             Text(
                               'پروندهٔ مشتریان و نقاط ثبت‌شده را از اینجا بررسی کنید.',
-                              style: TextStyle(
-                                color: colors.onPrimaryContainer,
-                                overflow: TextOverflow.visible,
+                              style: MyTextStyle.textBlak12.copyWith(
+                                fontSize: 14,
+                                color: Colors.black,
                               ),
                             ),
                           ],
@@ -130,6 +131,7 @@ class ScannerReportsPage extends StatelessWidget {
     );
   }
 
+  /// صفحهٔ گزارش را باز می‌کند و هنگام بازگشت، بررسی دسترسی را به Cubit می‌سپارد.
   Future<void> _open(BuildContext context, WidgetBuilder builder) async {
     final cubit = context.read<ScannerAccessCubit>();
     await Navigator.of(context).push<void>(MaterialPageRoute(builder: builder));
@@ -137,6 +139,7 @@ class ScannerReportsPage extends StatelessWidget {
   }
 }
 
+/// کارت قابل‌انتخاب یکی از مقصدهای منوی گزارش، مانند پرونده‌ها یا پایش.
 class _ReportDestination extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -158,12 +161,13 @@ class _ReportDestination extends StatelessWidget {
       leading: CircleAvatar(child: Icon(icon)),
       title: Text(title),
       subtitle: Text(subtitle, overflow: TextOverflow.visible),
-      trailing: const Icon(Icons.chevron_left),
+      trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     ),
   );
 }
 
+/// فرم ورود به نشست گزارش اسکنر.
 class _ScannerSignIn extends StatefulWidget {
   final String? message;
   const _ScannerSignIn({this.message});
@@ -172,11 +176,13 @@ class _ScannerSignIn extends StatefulWidget {
   State<_ScannerSignIn> createState() => _ScannerSignInState();
 }
 
+/// ورودی‌های فرم ورود گزارش را نگه می‌دارد و ورود را به Cubit دسترسی می‌سپارد.
 class _ScannerSignInState extends State<_ScannerSignIn> {
   final _form = GlobalKey<FormState>();
   final _username = TextEditingController();
   final _password = TextEditingController();
 
+  /// فقط پس از معتبر بودن فرم، نام کاربری و رمز را به Cubit می‌دهد.
   void _submit() {
     if (!_form.currentState!.validate()) return;
     context.read<ScannerAccessCubit>().signIn(

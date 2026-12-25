@@ -6,6 +6,7 @@ import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/data/repository/user_repository.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
 
+/// پنجرهٔ جست‌وجو و انتخاب کاربری که مسیر بازدید به او مربوط است.
 class DialogSearchUser extends StatefulWidget {
   const DialogSearchUser({super.key});
 
@@ -13,6 +14,7 @@ class DialogSearchUser extends StatefulWidget {
   State<DialogSearchUser> createState() => _DialogSearchUserState();
 }
 
+/// فهرست کاربران را دریافت و بر اساس متن جست‌وجو فیلتر می‌کند.
 class _DialogSearchUserState extends State<DialogSearchUser> {
   final TextEditingController _searchController = TextEditingController();
   List<UserModel> _allUsers = [];
@@ -25,6 +27,7 @@ class _DialogSearchUserState extends State<DialogSearchUser> {
     _fetchUsers();
   }
 
+  /// فهرست کاربران را از مخزن می‌گیرد تا در پنجره قابل جست‌وجو باشد.
   Future<void> _fetchUsers() async {
     final userRepository = context.read<UserRepository>();
     final users = await userRepository.getAllUsers();

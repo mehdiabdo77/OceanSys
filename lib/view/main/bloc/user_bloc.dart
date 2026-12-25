@@ -1,12 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ocean_sys/cubit/user/user_state.dart';
+import 'package:ocean_sys/view/main/bloc/user_state.dart';
 import 'package:ocean_sys/data/repository/user_repository.dart';
 import 'package:ocean_sys/model/UserModel/user_model.dart';
 
+/// نوع پایهٔ رویدادهای مربوط به اطلاعات حساب فعلی.
 abstract class UserEvent {}
 
+/// درخواست خواندن اطلاعات حساب فعلی.
 class UserFetchData extends UserEvent {}
 
+/// اطلاعات و مجوزهای حساب جاری را برای منوی برنامه آماده می‌کند.
 class UserBloc extends Bloc<UserEvent, UserState> {
   final UserRepository repository;
 
@@ -14,6 +17,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     on<UserFetchData>(_onFetchData);
   }
 
+  /// اطلاعات حساب را از مخزن می‌گیرد و پاسخ یا خطا را به رابط کاربری اعلام می‌کند.
   Future<void> _onFetchData(
     UserFetchData event,
     Emitter<UserState> emit,
@@ -31,6 +35,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     }
   }
 
+  /// فقط اگر مجوزِ خواسته‌شده در مدل کاربر فعال باشد، مقدار درست برمی‌گرداند.
   bool checkPermission(String value, UserModel user) {
     if (user.permission == null || user.permission?.data == null) {
       return false;

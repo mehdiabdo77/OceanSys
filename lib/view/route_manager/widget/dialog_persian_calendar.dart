@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+/// پنجرهٔ انتخاب تاریخ شمسی برای فرم مسیر.
 class DialogPersianCalendar extends StatefulWidget {
   final DateTime? initialDate;
 
@@ -9,6 +10,7 @@ class DialogPersianCalendar extends StatefulWidget {
   State<DialogPersianCalendar> createState() => _DialogPersianCalendarState();
 }
 
+/// انتخاب روز، ماه و سال را نگه می‌دارد و تاریخ را به صورت شمسی و میلادی برمی‌گرداند.
 class _DialogPersianCalendarState extends State<DialogPersianCalendar> {
   late int _selectedJalaliYear;
   late int _selectedJalaliMonth;

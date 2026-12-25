@@ -1,3 +1,4 @@
+/// دادهٔ فرم CRM: توضیح و پاسخ‌های مربوط به مراجعه، حضور صاحب فروشگاه و همکاری.
 class CRMCustomerDescriptionRequest {
   final String customerCode;
   final String description;

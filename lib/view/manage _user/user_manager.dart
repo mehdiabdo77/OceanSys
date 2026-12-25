@@ -4,6 +4,7 @@ import 'package:ocean_sys/constans/text_style.dart';
 import 'package:ocean_sys/view/manage%20_user/widgets/add_user_page.dart';
 import 'package:ocean_sys/view/manage%20_user/widgets/change_user_status_page.dart';
 
+/// منوی مدیریت کاربران برای ورود به صفحهٔ ساخت حساب یا تغییر وضعیت آن.
 class UserManager extends StatelessWidget {
   const UserManager({super.key});
 

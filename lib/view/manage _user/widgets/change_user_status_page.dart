@@ -9,6 +9,7 @@ import 'package:ocean_sys/view/permissions/cubit/permission_cubit.dart';
 import 'package:ocean_sys/view/permissions/cubit/permission_state.dart';
 import 'package:ocean_sys/view/route_manager/widget/dialog_search_user.dart';
 
+/// Cubit مورد نیاز برای فعال یا غیرفعال کردن حساب کاربران را در اختیار صفحه می‌گذارد.
 class ChangeUserStatusPage extends StatelessWidget {
   const ChangeUserStatusPage({super.key});
 
@@ -21,6 +22,7 @@ class ChangeUserStatusPage extends StatelessWidget {
   }
 }
 
+/// نمای جست‌وجو و انتخاب حساب برای مشاهده یا تغییر وضعیت آن.
 class ChangeUserStatusView extends StatefulWidget {
   const ChangeUserStatusView({super.key});
 
@@ -28,6 +30,7 @@ class ChangeUserStatusView extends StatefulWidget {
   State<ChangeUserStatusView> createState() => _ChangeUserStatusViewState();
 }
 
+/// کاربر انتخاب‌شده را نگه می‌دارد و نتیجهٔ تغییر وضعیت حساب را نمایش می‌دهد.
 class _ChangeUserStatusViewState extends State<ChangeUserStatusView> {
   UserModel? _selectedUser;
   final TextEditingController _userDisplayController = TextEditingController();

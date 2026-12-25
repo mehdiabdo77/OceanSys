@@ -1,5 +1,6 @@
 // my_strings.dart
 
+/// مجموعه‌ای از متن‌ها و مقادیر ثابت برای استفاده در رابط کاربری.
 class MyStrings {
   static const String viewHotestBlog = "مشاهده داغ‌ترین نوشته‌ها";
   static const String viewHotestPodCasts = "مشاهده داغ‌ترین پادکست‌ها";

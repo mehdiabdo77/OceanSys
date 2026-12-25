@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 
+/// بخش افزودن، پیش‌نمایش و حذف عکس‌های ضمیمهٔ پرسش‌نامه.
 class QuestionnairePhotoSection extends StatelessWidget {
   static const maxPhotos = 6;
   static const maxPhotoMiB = 8;
@@ -135,6 +136,7 @@ class QuestionnairePhotoSection extends StatelessWidget {
   static String _persian(int value) => value.toString().split('').map((digit) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(digit)]).join();
 }
 
+/// تصویر کوچک یک عکس انتخاب‌شده را از روی فایل محلی نمایش می‌دهد.
 class _Thumbnail extends StatelessWidget {
   final PlatformFile photo;
   final String number;

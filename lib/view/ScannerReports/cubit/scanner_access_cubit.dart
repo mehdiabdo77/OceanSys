@@ -2,14 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ocean_sys/data/repository/scanner_report_repository.dart';
 
+/// مرحلهٔ فعلی ورود یا بررسی مجوز گزارش‌های اسکنر.
 enum ScannerAccessStatus { unconfigured, login, loading, allowed, error }
 
+/// وضعیت دسترسی صفحهٔ گزارش و متن خطای احتمالی را نگه می‌دارد.
 class ScannerAccessState {
   final ScannerAccessStatus status;
   final String? message;
   const ScannerAccessState(this.status, {this.message});
 }
 
+/// ورود مستقل یا استفاده از نشست مشترک برنامه برای صفحهٔ گزارش را مدیریت می‌کند.
 class ScannerAccessCubit extends Cubit<ScannerAccessState> {
   final ScannerReportRepository repository;
   final bool sharedSession;
@@ -28,16 +31,18 @@ class ScannerAccessCubit extends Cubit<ScannerAccessState> {
     if (state.status == ScannerAccessStatus.loading) check();
   }
 
-  // در نشست مشترک اپ، بررسی جداگانهٔ دسترسی لازم نیست؛ مجوز در منو
-  // سنجیده شده و خود درخواست‌ها در نبود دسترسی خطا برمی‌گردانند.
+  /// نشست مستقل را بررسی می‌کند؛ در نشست مشترک، مجوز در منو سنجیده شده است.
+  /// خود API هم در صورت نبود دسترسی، خطا برمی‌گرداند.
   Future<void> check() async {
     if (sharedSession) return;
     await _verify();
   }
 
+  /// ورود با نام کاربری و رمز را آغاز می‌کند و سپس مجوز گزارش را می‌سنجد.
   Future<void> signIn(String username, String password) =>
       _verify(username: username, password: password);
 
+  /// بررسی قبلی را لغو می‌کند و نتیجهٔ ورود یا دسترسی را به صفحه اعلام می‌کند.
   Future<void> _verify({String? username, String? password}) async {
     _request?.cancel();
     final request = _request = CancelToken();
@@ -70,12 +75,14 @@ class ScannerAccessCubit extends Cubit<ScannerAccessState> {
     }
   }
 
+  /// نشست گزارش را پاک می‌کند و صفحه را به فرم ورود برمی‌گرداند.
   void signOut() {
     _request?.cancel();
     repository.clearSession();
     emit(const ScannerAccessState(ScannerAccessStatus.login));
   }
 
+  /// هنگام بسته شدن صفحه، درخواست جاری را لغو و نشست مخزن گزارش را پاک می‌کند.
   @override
   Future<void> close() {
     _request?.cancel();

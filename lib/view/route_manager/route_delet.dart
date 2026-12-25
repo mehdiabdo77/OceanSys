@@ -5,6 +5,7 @@ import 'package:ocean_sys/view/route_manager/bloc/route_bloc.dart';
 import 'package:ocean_sys/view/route_manager/bloc/route_event.dart';
 import 'package:ocean_sys/view/route_manager/widget/base_route_form.dart';
 
+/// فرم حذف یک مسیر بازدید برای کاربر و تاریخ مشخص.
 class RouteDeletePage extends StatefulWidget {
   const RouteDeletePage({super.key});
 
@@ -12,6 +13,7 @@ class RouteDeletePage extends StatefulWidget {
   State<RouteDeletePage> createState() => _RouteDeletePageState();
 }
 
+/// مشخصات مسیر را می‌گیرد و پس از اعتبارسنجی، رویداد حذف را به BLoC می‌فرستد.
 class _RouteDeletePageState extends State<RouteDeletePage> {
   final _formKey = GlobalKey<FormState>();
   final _routeController = TextEditingController();

@@ -10,6 +10,7 @@ import 'package:ocean_sys/constans/my_color.dart';
 import '../cubit/permission_cubit.dart';
 import '../cubit/permission_state.dart';
 
+/// تب جست‌وجوی کاربران و مدیریت نقش، مجوز و وضعیت حساب آن‌ها.
 class UsersTab extends StatefulWidget {
   final List<UserModel> users;
   final List<PermissionListModel> permissions;
@@ -28,6 +29,7 @@ class UsersTab extends StatefulWidget {
   State<UsersTab> createState() => _UsersTabState();
 }
 
+/// عبارت جست‌وجو و تغییرات موقت نقش و مجوز هر کاربر را تا تأیید نگه می‌دارد.
 class _UsersTabState extends State<UsersTab> {
   final Map<int, Map<String, bool>> _tempPermissionsMap = {};
   final Map<int, String?> _selectedRolesMap = {};

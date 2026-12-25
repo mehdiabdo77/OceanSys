@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ocean_sys/constans/my_color.dart';
 
+/// دکمهٔ تصویری یک گزینه در منوی برنامه که عمل انتخاب را به فراخواننده می‌سپارد.
 class MenuItem extends StatelessWidget {
   final String svgPath;
   final String title;

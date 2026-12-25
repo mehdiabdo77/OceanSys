@@ -10,6 +10,7 @@ import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_edit/cus
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_bloc.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/bloc/customer_info/customer_info_event.dart';
 
+/// فرم توضیح CRM را باز می‌کند و متن و پاسخ‌های بازدید را برای ثبت به BLoC می‌دهد.
 void crmDialogDescription(BuildContext context, CustomerInfoModel customer) {
   showDialog(
     context: context,

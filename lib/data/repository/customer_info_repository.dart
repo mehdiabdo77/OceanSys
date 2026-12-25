@@ -6,10 +6,12 @@ import 'package:ocean_sys/data/api_constant.dart';
 import 'package:ocean_sys/data/services/dio_service.dart';
 import 'package:ocean_sys/model/RouteScannerModel/customer_info_model.dart';
 
+/// مشتریان مسیر بازدید را برای فهرست اسکنر از API دریافت می‌کند.
 class CustomerInfoRepository {
   final DioService _dioService = DioService();
   final _storage = AppStorage.instance;
 
+  /// پاسخ سرور را به مدل مشتری تبدیل می‌کند؛ نبود توکن یا خطا به فهرست خالی منجر می‌شود.
   Future<List<CustomerInfoModel>> getCustomerInfo() async {
     try {
       final token = _storage.read(StorageKey.token);

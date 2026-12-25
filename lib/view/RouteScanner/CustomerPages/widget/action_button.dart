@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+/// دکمهٔ یک عملیات پروندهٔ مشتری را می‌سازد و لمس آن را به فراخواننده واگذار می‌کند.
 Widget buildActionButton({
   required IconData icon,
   required String label,

@@ -7,6 +7,7 @@ import 'package:ocean_sys/view/RouteScanner/bloc/main_state.dart';
 import 'package:ocean_sys/view/RouteScanner/CustomerPages/customer_list_page.dart';
 import 'package:ocean_sys/view/RouteScanner/map/map_page.dart';
 
+/// پوستهٔ اسکنر مسیر که نمای فعال را بر اساس انتخاب کاربر در MainBloc نشان می‌دهد.
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
